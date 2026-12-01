@@ -65,6 +65,10 @@ With a key in `.env`, play a story in the CLI:
 
 In the GUI, the start screen lists saved stories (pick `sample-ashfall` and Open), or use Create story... to start one. The story is on the left (mode, input, Send, Undo, Retry, Edit, End story); lore, characters and proposals are in the sidebar on the right. Type `help` in the CLI for every command.
 
+## Stage 3: KUMA evaluation
+
+`mvn package` also builds `target/storyteller-eval.jar`, which runs the real agent for the course's KUMA evaluation with `java -jar target/storyteller-eval.jar --eval-session` (one story per process, one JSON line in and out per input). The Docker kit, the agent profile and the build, preflight and evaluation commands are in [kuma/README.md](kuma/README.md); results and the test mapping are in [docs/stage3/](docs/stage3/README.md).
+
 ## Project documents
 
 - `Stage1_Report.docx` and `figures/`: the Stage 1 design
