@@ -1,0 +1,123 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Added lore [L1] The Ember Crown.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_1cc99736071f4cccbd986cae6b9511a9",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "0c5cc0a35e630e22bfdd83a1db402143",
+          "span_id": "8e022c79d20a6ea0",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796154992835845048,
+          "end_time_unix_nano": 1796154992842857768,
+          "duration_nano": 7012720,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_1cc99736071f4cccbd986cae6b9511a9",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-24a6a209ac296058f6afcff3bb6965ab",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "b8ad1ba06e077c9a039746f211e6713e9f933eb7944c0bef44939879ed9c828e",
+          "size_bytes": 774,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "e11ad32256fec0e990d052d5e051d76ac329dee0131a9510d4b94e4c16d9a3fc"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

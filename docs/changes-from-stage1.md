@@ -221,3 +221,12 @@ Template:
 - Affected use cases / classes / methods / patterns: UC01 (start), UC02 and UC03 (add lore and characters), UC04 (turn), UC05 (proposals), UC06 (undo, retry), UC08 (ending) through a new text front end; new classes `EvalMain`, `EvalProtocol`, `EvalSession`, `EvalTrace`, `EvalTelemetry`, `TracingLLMClient`, `TracingToolRegistry`; `StoryAgent.create(LLMClient, ToolRegistry)`; MVC (a third view), Adapter (the decorator implements the Target `LLMClient`), Facade (unchanged; the evaluation calls only the controller).
 - Diagram to update: `figures/class-diagram/01-overview.png` and the package overview gain the `eval` package; `figures/stage2/` has no `eval` diagram yet.
 - Commit(s): feat(eval): add the text session the KUMA evaluation drives; feat(eval): run the agent from java -jar --eval-session with trace export
+
+## F04 (Stage 3): A turn keeps narration written alongside a tool call
+- Original (Stage 1 and Stage 2): `StoryAgent.takeTurn` runs the tool-use loop until a reply without tool calls and uses that reply's text as the narration; an empty final reply is "Claude returned no narration".
+- Implemented: `StoryAgent.runToolLoop` now returns the narration: the final reply's text, or, when the final reply is empty, the latest non-empty text the model wrote earlier in the loop. A loop with no text at all is still an error.
+- What changed and why: defect D1, found by the first live KUMA preflight. The model wrote the narration together with an `update_plot` call, then proposed lore and ended with an empty reply, so a narrated turn failed. See `docs/stage3/deterministic-tests.md`.
+- How the user need is still met: the turn is the same as before whenever the final reply has text; the consistency check still runs on the narration.
+- Affected use cases / classes / methods / patterns: UC04; `StoryAgent.runToolLoop` (now returns `String`), `StoryAgent.takeTurn`; Facade. SD04 still matches.
+- Commit(s): fix(agent): keep narration the model wrote alongside a tool call
+

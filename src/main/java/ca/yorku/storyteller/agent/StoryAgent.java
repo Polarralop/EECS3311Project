@@ -194,8 +194,7 @@ public class StoryAgent {
         String prompt = buildTurnPrompt(session, input, mode);
         LLMRequest request = new LLMRequest(systemPrompt, List.of(LLMMessage.user(prompt)), tools.schemas());
         Set<String> usedLore = new LinkedHashSet<>();
-        LLMResponse reply = runToolLoop(request, session, usedLore);
-        String narration = reply.getText().strip();
+        String narration = runToolLoop(request, session, usedLore).strip();
         List<String> warnings = checker.check(narration, session, usedLore);
         return new Turn(session.nextTurnNumber(), mode.getName(), input.strip(), narration,
                 List.copyOf(usedLore), warnings);
@@ -204,18 +203,29 @@ public class StoryAgent {
     /**
      * Calls the model and, while it asks for tools, runs each call through the registry and sends the
      * results back. Lore ids returned by successful lookups are collected into {@code usedLore}.
+     *
+     * <p>The model sometimes writes the narration in the same reply as a tool call (for example marking
+     * a pivotal event as reached) and then ends with an empty reply. The narration is then the latest
+     * text it wrote during the loop, so a finished turn is not reported as "no narration" (Stage 3
+     * defect D1, found by the KUMA preflight).
+     *
+     * @return the narration
      */
-    private LLMResponse runToolLoop(LLMRequest request, StorySession session, Set<String> usedLore) {
+    private String runToolLoop(LLMRequest request, StorySession session, Set<String> usedLore) {
+        String latestText = "";
         for (int round = 0; round < MAX_TOOL_ROUNDS; round++) {
             LLMResponse reply = llm.generate(request);
             if (reply.isRefused()) {
                 throw new LLMException("Claude declined to continue the story with that input. Try rephrasing it.");
             }
+            if (!reply.getText().isBlank()) {
+                latestText = reply.getText();
+            }
             if (!reply.hasToolCalls()) {
-                if (reply.getText().isBlank()) {
+                if (latestText.isBlank()) {
                     throw new LLMException("Claude returned no narration. Try again.");
                 }
-                return reply;
+                return latestText;
             }
             List<LLMToolResult> results = new ArrayList<>();
             for (LLMToolCall c : reply.getToolCalls()) {
