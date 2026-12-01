@@ -67,7 +67,14 @@ public class StoryAgent {
 
     /** An agent with the standard tools, planner, memory and consistency checker over the given model. */
     public static StoryAgent create(LLMClient llm) {
-        ToolRegistry registry = new ToolRegistry();
+        return create(llm, new ToolRegistry());
+    }
+
+    /**
+     * An agent whose standard tools are registered in the given (empty) registry, so a caller can supply
+     * a registry subclass, such as the evaluation entry's tracing registry.
+     */
+    public static StoryAgent create(LLMClient llm, ToolRegistry registry) {
         registry.register(new SearchLoreTool());
         registry.register(new GetCharacterTool());
         registry.register(new ProposeLoreTool());
