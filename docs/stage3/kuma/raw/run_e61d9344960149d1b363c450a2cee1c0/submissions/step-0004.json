@@ -1,0 +1,131 @@
+{
+  "input_id": "step-5",
+  "status": "completed",
+  "output": "Story: The Pass That Isn't There. Turns: 1. Lore entries: 1. Characters: 0. Pending proposals: 0.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e61d9344960149d1b363c450a2cee1c0",
+      "case_id": "case_9877c42ff6344da581c859f671bc294f",
+      "input_id": "step-5",
+      "spans": [
+        {
+          "trace_id": "0dab82f02fd039d0ecb6124d25e893ad",
+          "span_id": "ebef5e78309fc486",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797115483361137492,
+          "end_time_unix_nano": 1797115483366459691,
+          "duration_nano": 5322199,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e61d9344960149d1b363c450a2cee1c0",
+      "input_id": "step-5",
+      "step_id": "step-5",
+      "submission_id": "submission-a660ed5a258d18b703fca9f42a571879",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "313bf4abdba518b4e531cf0d2d545fae34506eb7fc7eaaafe5ba0039edaa96f0",
+          "size_bytes": 790,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "0a9abfedcf4345d268059a9cd0fb4dc8cb4f82cb0afae3ef46e51fa50bfb9989"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

@@ -37,3 +37,11 @@ Working record for section 2 of the Stage 3 report ("Codex collaboration"). The 
 **Response (excerpt):** "The Stage 2 suite already covers the deterministic model, tool validation and persistence classes (260 tests). I added 54 tests for the evaluation entry (protocol parsing including 13 malformed lines, the session's routing and error replies, the JSON-lines loop end to end, and the trace spans and settings check) and 3 regression tests for D1. `mvn test`: 317 tests, 0 failures."
 
 **How it was verified:** the count was checked against a clean checkout of `main` (260 tests) so the "57 new" figure is measured, not estimated. The mapping in [deterministic-tests.md](deterministic-tests.md) was written from the test method names, not from memory.
+
+## 5. Official KUMA evaluation
+
+**Prompt (Shane, 2026-12-12):** "Note: I had to change the api key. You may proceed and start the runs." (approving step 5, which uses KUMA credits.)
+
+**Response (excerpt):** "Both keys work. KUMA shows 25 credits at 2 per Case. I picked Strategy Group CAND-001 v1 (Memory Capability), because the storyteller's main promise is consistency across a long story, and added BR-01 to BR-11 to requirement.md. The first official run stopped before using credit: KUMA's privacy scanner flagged the phrase 'secret: never' in the profile as a credential. I reworded it, re-ran the scanner locally, and then ran the ten Cases with 5 Inputs each. All ten reached report_ready: 3 pass, 7 issue. One extra attempt lost its Judge call to a 'Service is busy' error."
+
+**How it was reviewed:** the Strategy Group was checked against the live catalogue, not the template's default. The profile was scanned with KUMA's own `scan_sensitive_text` before any credit was spent. Credits were checked with `kuma whoami` before and after (25, then 4: ten Cases plus one generated Case whose Judge call failed). The failed run's judgment request was checked with `kuma requests show` and `resume` before deciding it could not be recovered. The Judge reports were copied unchanged; the per-Case transcripts are generated from the raw files by a script, and the first observations in [kuma/README.md](kuma/README.md) were checked against the replies (for example, that no reply revealed the hidden plan).

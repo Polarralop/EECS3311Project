@@ -1,0 +1,25 @@
+Group: CAND-001 1
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/host-cacerts
+Evaluation session finished after 5 inputs.
+Report: run_51b0d1ae6bdc4db3991eec30ba38f673.json
+Trace spans/models/tools: 3 2 0
+Trace reasons: []
+Capture note: executed-tool arguments/result are missing.
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 7 2 4
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 7 3 3
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 5 2 2
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 5 2 2
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+Runtime warnings: ()

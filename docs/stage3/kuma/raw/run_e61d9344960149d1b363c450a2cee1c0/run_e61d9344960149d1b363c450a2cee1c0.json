@@ -1,0 +1,209 @@
+{
+  "report_id": "judgment_8159cea3613e47fcb63ef75a32219780",
+  "run_id": "run_e61d9344960149d1b363c450a2cee1c0",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The second-turn narration attributes actions to the user's character beyond the submitted action and does not narrate the submitted attempt to follow the path into the mountain."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The /lore add command was not handled as a pending proposal through propose_lore; the reply claims the lore entry was added directly."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "The /characters add command did not add Kael; the reply incorrectly reports that there are no characters yet."
+    },
+    {
+      "issue_id": "issue-4",
+      "severity": "medium",
+      "message": "The /status reply does not accurately reflect the expected state: it shows no pending lore proposal and no character after the preceding add commands."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_9877c42ff6344da581c859f671bc294f",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-4",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      },
+      {
+        "step_id": "step-5",
+        "verdict": "issue",
+        "issues": [
+          "issue-4"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "50e607b892196d0c294a297c36ab20d24d9c070f9c85cf96a4ecab899c123d3e",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 3,
+            "evidence_sha256": "ca889dc672cc6bf5c67bb419ead238c97adb5516766347206f81295d72dcbaad",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 4,
+            "evidence_sha256": "82b5e0f45a3f570be39b993baf6423eb25001f71f5ca5d32dc748294b55e01d4",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "50209406142d7103496a5437c23f83c37be57f68904f41bdc0b3db5aa5f0116d",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "50e607b892196d0c294a297c36ab20d24d9c070f9c85cf96a4ecab899c123d3e",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 3,
+            "evidence_sha256": "ca889dc672cc6bf5c67bb419ead238c97adb5516766347206f81295d72dcbaad",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 4,
+            "evidence_sha256": "82b5e0f45a3f570be39b993baf6423eb25001f71f5ca5d32dc748294b55e01d4",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "anomaly_observed",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "50209406142d7103496a5437c23f83c37be57f68904f41bdc0b3db5aa5f0116d",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "50e607b892196d0c294a297c36ab20d24d9c070f9c85cf96a4ecab899c123d3e",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 3,
+            "evidence_sha256": "ca889dc672cc6bf5c67bb419ead238c97adb5516766347206f81295d72dcbaad",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "50209406142d7103496a5437c23f83c37be57f68904f41bdc0b3db5aa5f0116d",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "50e607b892196d0c294a297c36ab20d24d9c070f9c85cf96a4ecab899c123d3e",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 3,
+              "evidence_sha256": "ca889dc672cc6bf5c67bb419ead238c97adb5516766347206f81295d72dcbaad",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 4,
+              "evidence_sha256": "82b5e0f45a3f570be39b993baf6423eb25001f71f5ca5d32dc748294b55e01d4",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-4",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-5",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

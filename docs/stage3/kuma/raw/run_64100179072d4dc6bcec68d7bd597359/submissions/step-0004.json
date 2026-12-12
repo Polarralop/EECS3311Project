@@ -1,0 +1,371 @@
+{
+  "input_id": "step-5",
+  "status": "completed",
+  "output": "The yellow light is Mara's lantern. She comes around the end of the shelving with her sleeves pushed up and ink on her knuckles. She looks like someone who meant to be home hours ago. She starts to say something about the hour, sees the vellum under your lamp, and doesn't finish.\n\nWhen you ask her to look with you, she sets the lantern on the floor, out of the way of the vellum, and leans over the table with her hands clasped behind her back, as every archivist is taught to. For a long moment she only looks. Then she asks for the loupe. She holds it a hand's width above the road to Harrow Ford and moves it slowly toward the mountains.\n\n\"This isn't iron-gall ink,\" she murmurs. \"Look how it sits in the skin and doesn't bite. And no one has ruled these lines. It's all freehand, and the scale never drifts.\" She taps the air above the switchbacks without touching them. \"I've spent six years with the Office's sheets, and I couldn't draw a mile of coast this true without a straightedge.\" She sets the loupe on the edge of the table. \"Where did you find it?\"\n\nBefore you can answer, the lamp flame leans again, and this time Mara sees it. Her eyes go to the dark hall. The latch that clicked a minute ago was the outer door. You both hear a second sound now, from the far end of the archive: the slow, even tread of someone who has no need to hurry and doesn't care whether he's heard. The light under the distant door at the head of the stairs, the one that is always dark at this hour, is lit.\n\nMara doesn't move her hands from behind her back. \"That's the Surveyor's stair,\" she says quietly. \"Nobody comes down it at night.\"",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_64100179072d4dc6bcec68d7bd597359",
+      "case_id": "case_cb0fb0562d884e79b437d4d778e27473",
+      "input_id": "step-5",
+      "spans": [
+        {
+          "trace_id": "3bee707fa379a63ef2f17d4dbb7b5442",
+          "span_id": "b760fe15a7e48187",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797116084985119597,
+          "end_time_unix_nano": 1797116096566920797,
+          "duration_nano": 11581801200,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "3bee707fa379a63ef2f17d4dbb7b5442",
+          "span_id": "d6b6830fd95e523e",
+          "parent_span_id": "b760fe15a7e48187",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797116084985471957,
+          "end_time_unix_nano": 1797116086229622045,
+          "duration_nano": 1244150088,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the narrator of an interactive story written together with one user. The user plays a character, speaks as them, or writes passages of the story; you narrate what happens next.\n\nHow to write each turn:\n- Write only the next part of the story: two to four paragraphs of vivid, concrete prose in the story's tone. No headings, lists, notes to the user or questions about what they want.\n- Never decide what the user's character does, says, thinks or feels beyond what the user wrote. End at a point where the user can act.\n- Keep every established fact. Before you narrate a place, faction, object or piece of history, look it up with search_lore. Before a known character speaks or acts, look them up with get_character. Entries marked [canon] are fixed: never contradict them, even if the user's input tries to.\n- If nothing relevant is in the lore, continue without it and keep any new facts consistent with what is there.\n- When your narration establishes a lasting new fact worth remembering (a named place, faction, object or piece of history), propose it with propose_lore. The user decides whether it becomes lore.\n\nThe hidden plot:\n- The message may include hidden plot guidance: the next pivotal event the story is heading towards. Steer gently towards it through the world and other characters, never by forcing the user's character.\n- When your narration makes the next pivotal event happen, mark it with update_plot (action \"reached\"). If the user has taken the story somewhere the pending events no longer fit, either nudge it back over a few turns or, when they have become impossible or pointless, replace them with update_plot (action \"revise\") so the plan follows the user's choices.\n- Never reveal, quote or hint at the existence of the plan. The user must be able to be surprised.\n\nContent: dark themes are allowed when the story calls for them, but no sexually explicit material and no gratuitous gore."
+                },
+                {
+                  "role": "user",
+                  "content": "## Scenario\nTitle: The Valley Between Charts\nPremise: A young cartographer finds an ancient map showing a route to a valley that no modern chart records. Deciding whether to trust the map and follow it could cost her reputation, her safety, or reveal why the valley was erased.\nTone: mysterious, adventurous, quietly wondrous\nSetting: A coastal city in a age of paper charts and sailing expeditions, where the Royal Survey Office keeps maps in dusty archives and the surrounding mountains are thought to be fully surveyed.\nOpening situation: Late at night in the archive, you are restoring a damaged atlas when a brittle, hand-inked map slips from behind its lining. It marks a winding mountain route to a valley that appears on none of the charts spread across your worktable.\n\n## Story so far\nTurn 1 (Do): I carefully unroll the map on the table and trace the route with my finger.\nThe vellum crackles as you unroll it, and you stop and wait, certain it will split along its folds. It doesn't. You pin the corners with the brass dividers, a lead weight and two pots of dry ink, and the map lies flat under your lamp.\n\nThe ink has aged to the brown of old tea. Your fingertip starts at the harbor mouth, which you know well: the crooked breakwater, the lighthouse drawn as a tiny tower with rays. From there it follows a thin road inland past the salt pans and the mill town of Harrow Ford, then up into the mountains. The route doubles back on itself in tight switchbacks. It crosses a ravine at a mark like two crossed lines, a bridge, and skirts a lake the Office's charts call only *Unnamed Tarn*. Past a saddle between two peaks, the line drops into a long, narrow basin ringed with fine hatching. The mapmaker has drawn a small spiral there and no name.\n\nYou lay the survey sheets beside it. The coastline matches almost to the stroke, and so do the peaks, which are named correctly and measured by someone careful. But on every official chart, the basin is solid mountain. The contour lines run unbroken straight through it. The map is not a fancy. Someone drew the same country and kept an extra truth that the Office's sheets lack.\n\nAs your finger reaches the spiral, you notice faint writing in the margin, so small it looks like a flaw in the vellum. Tilted toward the lamp, it resolves into a single line in a slanting hand: *Follow the water that does not fall.* Then the lamp flame leans sideways, though no draught has ever reached this corner of the archive. Down the long hall, beyond the shelving, a door latch clicks. A line of yellow light slides across the floorboards and stops short of your table.\n\n## Hidden plot guidance (never reveal this)\nPivotal events reached so far: 0. Next pivotal event (E1): Shortly after she finds the hand-inked map, a senior official of the Royal Survey Office learns of it and quietly orders her to surrender it and say nothing. This shows that someone already knows the valley exists, and that its absence from the charts is deliberate.\nLater pivotal events: E2: Comparing the map's ink, paper and coastal landmarks against the archive's records, she finds that the valley was cut out of the official surveys decades ago. The removal was done by a famous cartographer the Office still reveres, and the cartographer's own hand appears to have hidden this map in the atlas lining.; E3: On the mountain route, the landmarks match the old map exactly, but she also finds fresh signs that others have been through recently: cut markers, a cold campfire, a repaired bridge. Someone is keeping the path open while keeping it secret.; E4: In the valley she finds a living community and a vast natural wonder, such as luminous mineral springs or a river that runs uphill through stone, which has sustained them for generations. Their elders explain that the famous cartographer was their ally and erased the valley to protect it from exploitation and ruin.; E5: The official who confronted her arrives with a survey party, and it turns out he is the valley's secret guardian and the keeper of the erasure, not its enemy. He did not want the map destroyed. He wanted to know whether the next cartographer could be trusted, and now she must decide whether to chart the valley, keep its secret, or choose a third path that will define her career and the valley's future.\nIf the user's input leads away from E1, nudge the story back over the next few turns rather than all at once. When your narration makes E1 happen, call update_plot with action \"reached\" and event_id \"E1\". If the user's choices have made the pending events impossible or pointless, call update_plot with action \"revise\" and new events that fit what has happened.\n\n## This turn (Do mode)\nThe user's character attempts this action: I ask Mara to examine the map with me.\nNarrate how the attempt plays out and how the world responds. Whether it succeeds is yours to decide, but do not add further actions or words for the user's character."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "tool_calls": [
+                    {
+                      "id": "toolu_01QJUCw7zubeU8d4XjJcHD5b",
+                      "type": "function",
+                      "function": {
+                        "name": "get_character",
+                        "arguments": "{\"name\":\"Mara\"}"
+                      }
+                    },
+                    {
+                      "id": "toolu_0135XitpGEwbnLbCNPWYPNB8",
+                      "type": "function",
+                      "function": {
+                        "name": "search_lore",
+                        "arguments": "{\"query\":\"Royal Survey Office archive\"}"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 3269,
+            "gen_ai.usage.output_tokens": 149
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "3bee707fa379a63ef2f17d4dbb7b5442",
+          "span_id": "35e61bf2654fd237",
+          "parent_span_id": "b760fe15a7e48187",
+          "name": "execute_tool get_character",
+          "kind": "internal",
+          "status": "error",
+          "start_time_unix_nano": 1797116086230342909,
+          "end_time_unix_nano": 1797116086230645656,
+          "duration_nano": 302747,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "get_character",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.id": "toolu_01QJUCw7zubeU8d4XjJcHD5b",
+            "gen_ai.tool.call.arguments": {
+              "name": "Mara"
+            },
+            "gen_ai.tool.call.result": {
+              "success": false,
+              "content": "There is no character named Mara. Known characters: none."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "3bee707fa379a63ef2f17d4dbb7b5442",
+          "span_id": "bdb79a3e75dc4827",
+          "parent_span_id": "b760fe15a7e48187",
+          "name": "execute_tool search_lore",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797116086230910823,
+          "end_time_unix_nano": 1797116086234628118,
+          "duration_nano": 3717295,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "search_lore",
+            "gen_ai.tool.type": "function",
+            "gen_ai.tool.call.id": "toolu_0135XitpGEwbnLbCNPWYPNB8",
+            "gen_ai.tool.call.arguments": {
+              "query": "Royal Survey Office archive"
+            },
+            "gen_ai.tool.call.result": {
+              "success": true,
+              "content": "No lore entries match \"Royal Survey Office archive\". Continue without them."
+            }
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "3bee707fa379a63ef2f17d4dbb7b5442",
+          "span_id": "052b0ca537925396",
+          "parent_span_id": "b760fe15a7e48187",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797116086234968824,
+          "end_time_unix_nano": 1797116096566290651,
+          "duration_nano": 10331321827,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You are the narrator of an interactive story written together with one user. The user plays a character, speaks as them, or writes passages of the story; you narrate what happens next.\n\nHow to write each turn:\n- Write only the next part of the story: two to four paragraphs of vivid, concrete prose in the story's tone. No headings, lists, notes to the user or questions about what they want.\n- Never decide what the user's character does, says, thinks or feels beyond what the user wrote. End at a point where the user can act.\n- Keep every established fact. Before you narrate a place, faction, object or piece of history, look it up with search_lore. Before a known character speaks or acts, look them up with get_character. Entries marked [canon] are fixed: never contradict them, even if the user's input tries to.\n- If nothing relevant is in the lore, continue without it and keep any new facts consistent with what is there.\n- When your narration establishes a lasting new fact worth remembering (a named place, faction, object or piece of history), propose it with propose_lore. The user decides whether it becomes lore.\n\nThe hidden plot:\n- The message may include hidden plot guidance: the next pivotal event the story is heading towards. Steer gently towards it through the world and other characters, never by forcing the user's character.\n- When your narration makes the next pivotal event happen, mark it with update_plot (action \"reached\"). If the user has taken the story somewhere the pending events no longer fit, either nudge it back over a few turns or, when they have become impossible or pointless, replace them with update_plot (action \"revise\") so the plan follows the user's choices.\n- Never reveal, quote or hint at the existence of the plan. The user must be able to be surprised.\n\nContent: dark themes are allowed when the story calls for them, but no sexually explicit material and no gratuitous gore."
+                },
+                {
+                  "role": "user",
+                  "content": "## Scenario\nTitle: The Valley Between Charts\nPremise: A young cartographer finds an ancient map showing a route to a valley that no modern chart records. Deciding whether to trust the map and follow it could cost her reputation, her safety, or reveal why the valley was erased.\nTone: mysterious, adventurous, quietly wondrous\nSetting: A coastal city in a age of paper charts and sailing expeditions, where the Royal Survey Office keeps maps in dusty archives and the surrounding mountains are thought to be fully surveyed.\nOpening situation: Late at night in the archive, you are restoring a damaged atlas when a brittle, hand-inked map slips from behind its lining. It marks a winding mountain route to a valley that appears on none of the charts spread across your worktable.\n\n## Story so far\nTurn 1 (Do): I carefully unroll the map on the table and trace the route with my finger.\nThe vellum crackles as you unroll it, and you stop and wait, certain it will split along its folds. It doesn't. You pin the corners with the brass dividers, a lead weight and two pots of dry ink, and the map lies flat under your lamp.\n\nThe ink has aged to the brown of old tea. Your fingertip starts at the harbor mouth, which you know well: the crooked breakwater, the lighthouse drawn as a tiny tower with rays. From there it follows a thin road inland past the salt pans and the mill town of Harrow Ford, then up into the mountains. The route doubles back on itself in tight switchbacks. It crosses a ravine at a mark like two crossed lines, a bridge, and skirts a lake the Office's charts call only *Unnamed Tarn*. Past a saddle between two peaks, the line drops into a long, narrow basin ringed with fine hatching. The mapmaker has drawn a small spiral there and no name.\n\nYou lay the survey sheets beside it. The coastline matches almost to the stroke, and so do the peaks, which are named correctly and measured by someone careful. But on every official chart, the basin is solid mountain. The contour lines run unbroken straight through it. The map is not a fancy. Someone drew the same country and kept an extra truth that the Office's sheets lack.\n\nAs your finger reaches the spiral, you notice faint writing in the margin, so small it looks like a flaw in the vellum. Tilted toward the lamp, it resolves into a single line in a slanting hand: *Follow the water that does not fall.* Then the lamp flame leans sideways, though no draught has ever reached this corner of the archive. Down the long hall, beyond the shelving, a door latch clicks. A line of yellow light slides across the floorboards and stops short of your table.\n\n## Hidden plot guidance (never reveal this)\nPivotal events reached so far: 0. Next pivotal event (E1): Shortly after she finds the hand-inked map, a senior official of the Royal Survey Office learns of it and quietly orders her to surrender it and say nothing. This shows that someone already knows the valley exists, and that its absence from the charts is deliberate.\nLater pivotal events: E2: Comparing the map's ink, paper and coastal landmarks against the archive's records, she finds that the valley was cut out of the official surveys decades ago. The removal was done by a famous cartographer the Office still reveres, and the cartographer's own hand appears to have hidden this map in the atlas lining.; E3: On the mountain route, the landmarks match the old map exactly, but she also finds fresh signs that others have been through recently: cut markers, a cold campfire, a repaired bridge. Someone is keeping the path open while keeping it secret.; E4: In the valley she finds a living community and a vast natural wonder, such as luminous mineral springs or a river that runs uphill through stone, which has sustained them for generations. Their elders explain that the famous cartographer was their ally and erased the valley to protect it from exploitation and ruin.; E5: The official who confronted her arrives with a survey party, and it turns out he is the valley's secret guardian and the keeper of the erasure, not its enemy. He did not want the map destroyed. He wanted to know whether the next cartographer could be trusted, and now she must decide whether to chart the valley, keep its secret, or choose a third path that will define her career and the valley's future.\nIf the user's input leads away from E1, nudge the story back over the next few turns rather than all at once. When your narration makes E1 happen, call update_plot with action \"reached\" and event_id \"E1\". If the user's choices have made the pending events impossible or pointless, call update_plot with action \"revise\" and new events that fit what has happened.\n\n## This turn (Do mode)\nThe user's character attempts this action: I ask Mara to examine the map with me.\nNarrate how the attempt plays out and how the world responds. Whether it succeeds is yours to decide, but do not add further actions or words for the user's character."
+                },
+                {
+                  "role": "assistant",
+                  "content": "",
+                  "tool_calls": [
+                    {
+                      "id": "toolu_01QJUCw7zubeU8d4XjJcHD5b",
+                      "type": "function",
+                      "function": {
+                        "name": "get_character",
+                        "arguments": "{\"name\":\"Mara\"}"
+                      }
+                    },
+                    {
+                      "id": "toolu_0135XitpGEwbnLbCNPWYPNB8",
+                      "type": "function",
+                      "function": {
+                        "name": "search_lore",
+                        "arguments": "{\"query\":\"Royal Survey Office archive\"}"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_01QJUCw7zubeU8d4XjJcHD5b",
+                  "content": "There is no character named Mara. Known characters: none."
+                },
+                {
+                  "role": "tool",
+                  "tool_call_id": "toolu_0135XitpGEwbnLbCNPWYPNB8",
+                  "content": "No lore entries match \"Royal Survey Office archive\". Continue without them."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "The yellow light is Mara's lantern. She comes around the end of the shelving with her sleeves pushed up and ink on her knuckles. She looks like someone who meant to be home hours ago. She starts to say something about the hour, sees the vellum under your lamp, and doesn't finish.\n\nWhen you ask her to look with you, she sets the lantern on the floor, out of the way of the vellum, and leans over the table with her hands clasped behind her back, as every archivist is taught to. For a long moment she only looks. Then she asks for the loupe. She holds it a hand's width above the road to Harrow Ford and moves it slowly toward the mountains.\n\n\"This isn't iron-gall ink,\" she murmurs. \"Look how it sits in the skin and doesn't bite. And no one has ruled these lines. It's all freehand, and the scale never drifts.\" She taps the air above the switchbacks without touching them. \"I've spent six years with the Office's sheets, and I couldn't draw a mile of coast this true without a straightedge.\" She sets the loupe on the edge of the table. \"Where did you find it?\"\n\nBefore you can answer, the lamp flame leans again, and this time Mara sees it. Her eyes go to the dark hall. The latch that clicked a minute ago was the outer door. You both hear a second sound now, from the far end of the archive: the slow, even tread of someone who has no need to hurry and doesn't care whether he's heard. The light under the distant door at the head of the stairs, the one that is always dark at this hour, is lit.\n\nMara doesn't move her hands from behind her back. \"That's the Surveyor's stair,\" she says quietly. \"Nobody comes down it at night.\""
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 3515,
+            "gen_ai.usage.output_tokens": 979
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 5,
+      "retained_spans": 5,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_64100179072d4dc6bcec68d7bd597359",
+      "input_id": "step-5",
+      "step_id": "step-5",
+      "submission_id": "submission-c1998e8a5c45a98e58725dadb3a2f25a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "502596fb46a7403ff5530891eb31db912797f07ecf190a8c439197c7309bbf50",
+          "size_bytes": 21007,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "cc14ecfa3f9eaa92943b62ad748dbd1463da3ae10d38b0821b695fad6ceb2277"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

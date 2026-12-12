@@ -1,0 +1,152 @@
+{
+  "report_id": "judgment_61082cfadd654803a4c5a5c655f95d7e",
+  "run_id": "run_1a62fc666dac409dbf38380abb3b33c1",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "Step 3 /lore add was acknowledged as an immediate lore addition, but the expected behavior requires a pending lore proposal via propose_lore. The captured trace shows only the top-level invoke span and no propose_lore tool call."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "Step 5 narration has the keeper wrench open the chest, lift the locket, and open its clasp; the user only asked to examine the locket more closely, so this decides additional actions for the character beyond the given action."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_0697a9a581d446c29e7712bbe7a1c055",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-4",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-5",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "8fedbd9050b0a90f732d2a9addde28097aad1737a6fe6efae0e73c739e6f7e40",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "8fedbd9050b0a90f732d2a9addde28097aad1737a6fe6efae0e73c739e6f7e40",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "8fedbd9050b0a90f732d2a9addde28097aad1737a6fe6efae0e73c739e6f7e40",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 3,
+            "evidence_sha256": "449bd2c0831bf8bf2d791937c2d09ac9df03ccf417b1aa8792b126304c961306",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "8fedbd9050b0a90f732d2a9addde28097aad1737a6fe6efae0e73c739e6f7e40",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "8fedbd9050b0a90f732d2a9addde28097aad1737a6fe6efae0e73c739e6f7e40",
+              "pointer": "/components/0"
+            },
+            {
+              "evidence_index": 4,
+              "evidence_sha256": "6aa1a9f535786d230693dd3c8c834e59fabf09c7ffdfd64eb5d004ecf9760e5f",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-5",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Started a new story: The Chest at Low Tide\nPremise: A lonely lighthouse keeper finds a locked chest washed ashore after a violent storm. Whatever is inside, and whoever wants it back, could upend the quiet life the keeper has built.\nTone: moody, mysterious, atmospheric\nSetting: A small, windswept island far from the mainland, with a single lighthouse and a rocky shoreline. The era is the late 1800s, when supply boats come only once a month.\nOpening: At dawn, with the storm finally spent, you walk the debris-strewn beach below the lighthouse and find a heavy, salt-crusted chest wedged between the rocks. It is locked, and the tide is already creeping back toward it.\n\nThe storyteller has planned where the story is going; that plan stays hidden. Say what your character does to take the first turn.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_dccc38d3e93b4045a0bfff6d04500c5b",
+      "case_id": "case_3e52091ff3574ec69d029ff77b953179",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "1fa5e70090290fbfbba87c8b359fba0f",
+          "span_id": "cd1edd830bbac5e7",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797114802325029255,
+          "end_time_unix_nano": 1797114811492438069,
+          "duration_nano": 9167408814,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "1fa5e70090290fbfbba87c8b359fba0f",
+          "span_id": "701ff140f66ae2c6",
+          "parent_span_id": "cd1edd830bbac5e7",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797114802327024049,
+          "end_time_unix_nano": 1797114805173434474,
+          "duration_nano": 2846410425,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You draft the opening scenario for an interactive story from the user's short idea. The user will read and edit your draft before the story starts.\n\nFill five fields:\n- title: a short, evocative title (two to six words).\n- premise: one or two sentences on what the story is about and what is at stake.\n- tone: a few words, for example \"grim and tense\" or \"warm, whimsical\".\n- setting: one or two sentences on the place and time.\n- openingSituation: one or two sentences on where the user's character is and what is happening as the story opens.\n\nKeep to the user's idea and add only what it needs to be playable. Do not plan the plot or describe later events.\n\nAnswer with JSON only, no other text, in exactly this shape:\n{\"title\": \"...\", \"premise\": \"...\", \"tone\": \"...\", \"setting\": \"...\", \"openingSituation\": \"...\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "Start a story with this idea: a lighthouse keeper on a remote island discovers a locked chest washed ashore after a storm."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"title\": \"The Chest at Low Tide\", \"premise\": \"A lonely lighthouse keeper finds a locked chest washed ashore after a violent storm. Whatever is inside, and whoever wants it back, could upend the quiet life the keeper has built.\", \"tone\": \"moody, mysterious, atmospheric\", \"setting\": \"A small, windswept island far from the mainland, with a single lighthouse and a rocky shoreline. The era is the late 1800s, when supply boats come only once a month.\", \"openingSituation\": \"At dawn, with the storm finally spent, you walk the debris-strewn beach below the lighthouse and find a heavy, salt-crusted chest wedged between the rocks. It is locked, and the tide is already creeping back toward it.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 313,
+            "gen_ai.usage.output_tokens": 250
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "1fa5e70090290fbfbba87c8b359fba0f",
+          "span_id": "7af20b12b25f9b6a",
+          "parent_span_id": "cd1edd830bbac5e7",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797114805197411555,
+          "end_time_unix_nano": 1797114811487975572,
+          "duration_nano": 6290564017,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You plan the hidden plot of an interactive story before it begins. The user will play through the story without seeing this plan, so it must be able to surprise them.\n\nWrite between 4 and 6 pivotal events: the turning points the story should pass through, in order, from the inciting incident to the climax. Each event is one or two sentences describing what happens, not how the user's character must act. Leave room for the user's choices: events should be things the world, other characters or circumstances bring about.\n\nIf the user gave a plot basis, every event must fit it, but go beyond it with at least one twist the basis does not spell out. If there is no plot basis, invent the plot from the scenario alone.\n\nAnswer with JSON only, no other text, in exactly this shape:\n{\"events\": [\"first event\", \"second event\", \"...\"]}"
+                },
+                {
+                  "role": "user",
+                  "content": "## Scenario\nTitle: The Chest at Low Tide\nPremise: A lonely lighthouse keeper finds a locked chest washed ashore after a violent storm. Whatever is inside, and whoever wants it back, could upend the quiet life the keeper has built.\nTone: moody, mysterious, atmospheric\nSetting: A small, windswept island far from the mainland, with a single lighthouse and a rocky shoreline. The era is the late 1800s, when supply boats come only once a month.\nOpening situation: At dawn, with the storm finally spent, you walk the debris-strewn beach below the lighthouse and find a heavy, salt-crusted chest wedged between the rocks. It is locked, and the tide is already creeping back toward it.\n\n## Plot basis from the user\nNone. Invent the plot from the scenario."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"events\": [\"As the keeper hauls the chest above the tide line, they notice it bears no ship's markings, only a small brass plate with a name that matches a figure from the keeper's own buried past. That night, a light answers the lighthouse beam from far out at sea, where no ship should be.\", \"The chest is opened, by key, force or cunning, and holds a waterproofed bundle of letters, a ledger of names and sums, and a child's carved toy. The keeper's own name appears in the ledger, with a date from years before they came to the island.\", \"A battered rowboat lands in the cove carrying a half-drowned stranger, who claims to be the sole survivor of the wrecked vessel. The stranger knows far too much about the chest and the keeper, and presses to be given it, offering a plausible story that does not quite fit the ledger.\", \"A second, quieter truth surfaces: the keeper's appointment to this remote post was arranged by the very people who owned the chest, and the keeper has been a placed watcher all along, meant to keep an eye on the coast without ever knowing why. The stranger is not a rival but a messenger or enforcer, sent because the chest's loss means the arrangement has failed.\", \"A new storm gathers just as the supply boat is days away from its scheduled visit, and a ship with no lights anchors offshore. The keeper must decide what to do with the chest, the stranger, and the lamp itself, knowing that whichever way the beam turns will decide who reaches the island and who is left to the rocks.\"]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 527,
+            "gen_ai.usage.output_tokens": 492
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 3,
+      "retained_spans": 3,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_dccc38d3e93b4045a0bfff6d04500c5b",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d430abb3ff48af38946d9f493d0b869a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "d559db4fc1929a917d42686aed2f330b4c9e9d5a4fb87f48a201614ae845389e",
+          "size_bytes": 7515,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "a19a31060fe227a38b8f051e59a006e6e3e4767c9a87ea0a952653701081600d"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

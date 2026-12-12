@@ -1,0 +1,241 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Started a new story: The Pass That Isn't There\nPremise: A young cartographer finds a map marking a path through a mountain that appears on no other chart. She must decide whether to trust it, and what following it might cost her.\nTone: mysterious and atmospheric, with quiet wonder\nSetting: A mountain-bordered kingdom in an age of hand-drawn maps and long overland journeys, where the cartographers' guild guards the official charts.\nOpening: Late at night in the guild archive, you unroll a brittle, unlabeled map from the back of a sealed cabinet and see a route winding through a mountain that every other map shows as solid, unbroken rock.\n\nThe storyteller has planned where the story is going; that plan stays hidden. Say what your character does to take the first turn.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_e61d9344960149d1b363c450a2cee1c0",
+      "case_id": "case_9877c42ff6344da581c859f671bc294f",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "eb1e997cfa6748fafe7451fb56cfc6fd",
+          "span_id": "0268f32d35c48cdb",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797115461627600442,
+          "end_time_unix_nano": 1797115472330177387,
+          "duration_nano": 10702576945,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "eb1e997cfa6748fafe7451fb56cfc6fd",
+          "span_id": "00ef783b7876f7b1",
+          "parent_span_id": "0268f32d35c48cdb",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797115461629606956,
+          "end_time_unix_nano": 1797115464942727703,
+          "duration_nano": 3313120747,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You draft the opening scenario for an interactive story from the user's short idea. The user will read and edit your draft before the story starts.\n\nFill five fields:\n- title: a short, evocative title (two to six words).\n- premise: one or two sentences on what the story is about and what is at stake.\n- tone: a few words, for example \"grim and tense\" or \"warm, whimsical\".\n- setting: one or two sentences on the place and time.\n- openingSituation: one or two sentences on where the user's character is and what is happening as the story opens.\n\nKeep to the user's idea and add only what it needs to be playable. Do not plan the plot or describe later events.\n\nAnswer with JSON only, no other text, in exactly this shape:\n{\"title\": \"...\", \"premise\": \"...\", \"tone\": \"...\", \"setting\": \"...\", \"openingSituation\": \"...\"}"
+                },
+                {
+                  "role": "user",
+                  "content": "Start a story with this idea: A young cartographer discovers a map that shows a path through a mountain that doesn't exist on any other map."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"title\": \"The Pass That Isn't There\", \"premise\": \"A young cartographer finds a map marking a path through a mountain that appears on no other chart. She must decide whether to trust it, and what following it might cost her.\", \"tone\": \"mysterious and atmospheric, with quiet wonder\", \"setting\": \"A mountain-bordered kingdom in an age of hand-drawn maps and long overland journeys, where the cartographers' guild guards the official charts.\", \"openingSituation\": \"Late at night in the guild archive, you unroll a brittle, unlabeled map from the back of a sealed cabinet and see a route winding through a mountain that every other map shows as solid, unbroken rock.\"}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 314,
+            "gen_ai.usage.output_tokens": 225
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "eb1e997cfa6748fafe7451fb56cfc6fd",
+          "span_id": "a7d7373d2d916d14",
+          "parent_span_id": "0268f32d35c48cdb",
+          "name": "chat claude-sonnet-5-5",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797115464963984941,
+          "end_time_unix_nano": 1797115472323980050,
+          "duration_nano": 7359995109,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "system",
+                  "content": "You plan the hidden plot of an interactive story before it begins. The user will play through the story without seeing this plan, so it must be able to surprise them.\n\nWrite between 4 and 6 pivotal events: the turning points the story should pass through, in order, from the inciting incident to the climax. Each event is one or two sentences describing what happens, not how the user's character must act. Leave room for the user's choices: events should be things the world, other characters or circumstances bring about.\n\nIf the user gave a plot basis, every event must fit it, but go beyond it with at least one twist the basis does not spell out. If there is no plot basis, invent the plot from the scenario alone.\n\nAnswer with JSON only, no other text, in exactly this shape:\n{\"events\": [\"first event\", \"second event\", \"...\"]}"
+                },
+                {
+                  "role": "user",
+                  "content": "## Scenario\nTitle: The Pass That Isn't There\nPremise: A young cartographer finds a map marking a path through a mountain that appears on no other chart. She must decide whether to trust it, and what following it might cost her.\nTone: mysterious and atmospheric, with quiet wonder\nSetting: A mountain-bordered kingdom in an age of hand-drawn maps and long overland journeys, where the cartographers' guild guards the official charts.\nOpening situation: Late at night in the guild archive, you unroll a brittle, unlabeled map from the back of a sealed cabinet and see a route winding through a mountain that every other map shows as solid, unbroken rock.\n\n## Plot basis from the user\nNone. Invent the plot from the scenario."
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "assistant",
+                  "content": "{\"events\": [\"Shortly after she discovers the map, she notices that the ink in its margins is fresh, and that someone has recently added a small notation in a hand she half-recognizes. When she returns the next evening, the cabinet has been emptied and re-sealed, and a senior guild archivist asks her, too casually, whether she has found anything unusual.\", \"An unexpected ally appears: an old retired surveyor, or a mountain-born courier, who recognizes the route. She tells the young cartographer that the pass is real but only 'opens' under certain conditions, such as a particular season, hour of light, or the following of landmarks that exist only when approached from the right direction.\", \"The guild reveals its hand. The guild masters have long known about the pass and have kept it off the official charts to protect the kingdom's border and their own authority, and they send agents to retrieve the map before she can leave the capital. She is forced to flee toward the mountains with the map or surrender it.\", \"On the mountain, the route behaves strangely. Landmarks appear only when she stops looking for them, and she finds old waymarkers left by earlier travelers, some of them cartographers who never came home. The path tests her trust in the map against her own training and measurements, and she must decide when to abandon the instruments the guild taught her to rely on.\", \"Twist: the map is not an old record but a living one, redrawn by the mountain itself, and the fresh ink she saw was its work. Every traveler who enters leaves the pass altered in some way, and the map only shows a route to those the mountain has chosen. The notation in the half-familiar hand was left by a former guild cartographer who walked the pass long ago and chose to stay, and the mountain now asks her to decide whether to carry its secret out, keep it hidden, or add her own mark to the map.\", \"At the far end of the pass she emerges into a valley that appears on no chart, with the guild's pursuers close behind. She must choose what to do with the map and the knowledge of the valley, and in doing so determines whether the pass stays hidden, is opened to the kingdom, or is lost forever.\"]}"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "anthropic",
+            "gen_ai.request.model": "claude-sonnet-5-5",
+            "gen_ai.usage.input_tokens": 502,
+            "gen_ai.usage.output_tokens": 675
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 3,
+      "retained_spans": 3,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_e61d9344960149d1b363c450a2cee1c0",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-d6e862429ba6b444cfbeaa8d18ee699a",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ebde1fe0d6aa90ce003aa5d81d16f73417925105ce4351ffc69abf4dcf199397",
+          "size_bytes": 8160,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "5c5dfd188dec84456cb3d370de3167fe4050546d8114fad33fdf2f9618ffcd45"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
