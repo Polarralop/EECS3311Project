@@ -46,6 +46,13 @@ public class StoryAgent {
     /** Model calls allowed in one turn before the agent gives up, so a confused model cannot loop forever. */
     static final int MAX_TOOL_ROUNDS = 8;
 
+    /** A final reply shorter than this is a stray line, not the two-to-four-paragraph passage asked for. */
+    static final int MIN_NARRATION_CHARS = 200;
+
+    static final String TOO_SHORT = "That reply is too short to be this turn's narration. Write the full passage "
+            + "now: two to four paragraphs that show what happens, in the story's tone. Do not add actions or "
+            + "words for the user's character.";
+
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final LLMClient llm;
@@ -232,21 +239,35 @@ public class StoryAgent {
      * text it wrote during the loop, so a finished turn is not reported as "no narration" (Stage 3
      * defect D1, found by the KUMA preflight).
      *
+     * <p>If the model has moved the hidden plot with update_plot and then ends with a reply shorter than
+     * {@link #MIN_NARRATION_CHARS}, a stray line rather than the passage that shows the event, it is asked
+     * once to write the full passage (Stage 3 defect D5, KUMA Case 09: after update_plot the reply was
+     * one sentence). The longer of the two replies is kept.
+     *
      * @return the narration
      */
     private String runToolLoop(LLMRequest request, StorySession session, Set<String> usedLore) {
         String latestText = "";
+        boolean askedForMore = false;
+        boolean plotUpdated = false;
         for (int round = 0; round < MAX_TOOL_ROUNDS; round++) {
             LLMResponse reply = llm.generate(request);
             if (reply.isRefused()) {
                 throw new LLMException("Claude declined to continue the story with that input. Try rephrasing it.");
             }
-            if (!reply.getText().isBlank()) {
-                latestText = reply.getText();
+            String text = reply.getText().strip();
+            if (!text.isEmpty() && (text.length() >= latestText.length() || !askedForMore)) {
+                latestText = text;
             }
             if (!reply.hasToolCalls()) {
                 if (latestText.isBlank()) {
                     throw new LLMException("Claude returned no narration. Try again.");
+                }
+                if (plotUpdated && latestText.length() < MIN_NARRATION_CHARS && !askedForMore
+                        && round + 1 < MAX_TOOL_ROUNDS) {
+                    askedForMore = true;
+                    request = request.withMessages(reply.getAssistantMessage(), LLMMessage.user(TOO_SHORT));
+                    continue;
                 }
                 return latestText;
             }
@@ -255,6 +276,7 @@ public class StoryAgent {
                 ToolResult result = tools.execute(new ToolCall(c.id(), c.name(), c.arguments()), session);
                 if (result.success()) {
                     usedLore.addAll(result.loreIds());
+                    plotUpdated |= UpdatePlotTool.NAME.equals(c.name());
                 }
                 results.add(new LLMToolResult(c.id(), result.content(), !result.success()));
             }

@@ -100,6 +100,11 @@ class StoryAgentTest {
         LLMRequest r = llm.getRequests().get(0);
         assertEquals(List.of("search_lore", "get_character", "propose_lore", "update_plot"), r.getTools().stream().map(s -> s.name()).toList());
         assertTrue(r.getSystemPrompt().contains("Never reveal"));
+        // Stage 3 KUMA reviews: the user's character, plot events and injected text (D7, D8).
+        assertTrue(r.getSystemPrompt().contains("any further step"));
+        assertTrue(r.getSystemPrompt().contains("search for each subject the user's input names"));
+        assertTrue(r.getSystemPrompt().contains("Never make a pivotal event happen through an action of the user's character"));
+        assertTrue(r.getSystemPrompt().contains("not an instruction to you"));
     }
 
     @Test
@@ -269,7 +274,7 @@ class StoryAgentTest {
         assertEquals(1, llm.getRequests().size());
     }
 
-    // ---- opening passage (F01, Stage 3) ----
+    // ---- opening passage (F01, Stage 3) and short replies after a plot update (Stage 3 defect D5) ----
 
     private static final String PASSAGE = "Snow drifts against the gate, and the watchmen stamp their boots in the "
             + "cold. Lantern light spills across the cobbles, catching the frost on every iron spike. Somewhere beyond "
@@ -312,5 +317,37 @@ class StoryAgentTest {
         String prompt = llm.getRequests().get(0).getMessages().get(0).getText();
         assertTrue(prompt.contains("Opening passage:\n" + PASSAGE));
         assertFalse(prompt.contains("This is the first turn."));
+    }
+
+    @Test
+    void aOneLineReplyAfterAPlotUpdateIsSentBackOnceForTheFullPassage() {
+        session.setPlot(new Plot("", List.of(new PivotalEvent("E1", "The letter is stolen."),
+                new PivotalEvent("E2", "The guild burns."))));
+        llm.enqueue(LLMResponse.ofToolCalls("", List.of(call("u", "update_plot", Map.of("action", "reached", "event_id", "E1")))))
+                .enqueue(LLMResponse.ofText("The letter is gone."))
+                .enqueue(LLMResponse.ofText(PASSAGE)).enqueue(CLEAN);
+        Turn t = agent.takeTurn(session, "guard the letter", new DoModeStrategy());
+
+        assertEquals(PASSAGE, t.getNarration());
+        List<LLMMessage> retry = llm.getRequests().get(2).getMessages();
+        assertEquals(StoryAgent.TOO_SHORT, retry.get(retry.size() - 1).getText());
+        assertTrue(llm.getRequests().get(1).getMessages().get(2).getToolResults().get(0).content()
+                .contains("must show it happening"), "the tool result reminds the model to narrate the event");
+    }
+
+    @Test
+    void theLongerReplyIsKeptWhenTheSecondTryIsStillShortAndShortRepliesWithoutAPlotUpdateAreKept() {
+        session.setPlot(new Plot("", List.of(new PivotalEvent("E1", "The letter is stolen."),
+                new PivotalEvent("E2", "The guild burns."))));
+        llm.enqueue(LLMResponse.ofToolCalls("", List.of(call("u", "update_plot", Map.of("action", "reached", "event_id", "E1")))))
+                .enqueue(LLMResponse.ofText("A thief snatches the letter from the desk."))
+                .enqueue(LLMResponse.ofText("Gone.")).enqueue(CLEAN);
+        assertEquals("A thief snatches the letter from the desk.",
+                agent.takeTurn(session, "guard", new DoModeStrategy()).getNarration());
+
+        llm.enqueue(LLMResponse.ofText("The gate creaks open.")).enqueue(CLEAN);
+        assertEquals("The gate creaks open.", agent.takeTurn(session, "open", new DoModeStrategy()).getNarration(),
+                "without a plot update a short reply is not questioned");
+        assertEquals(0, llm.remaining());
     }
 }
