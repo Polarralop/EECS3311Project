@@ -247,3 +247,11 @@ Template:
 - Affected use cases / classes / methods / patterns: UC04; `prompts/system.txt`, `StoryAgent.runToolLoop`, `UpdatePlotTool.markReached` and `UpdatePlotTool.NAME`; Facade. No diagram change.
 - Commit(s): fix(agent): keep narration to the user's action and show plot events in full
 
+## Evaluation entry (Stage 3): Commands of the wrong shape are refused
+- Original (Stage 3 evaluation entry, PR #12): `EvalSession` split a command at the first whitespace and passed everything after it on. Extra lines after `/lore add` became part of the entry's content, a multi-line `/lore` searched for the extra text, and commands that take no arguments ignored any (`/characters add Kael | ...` listed the characters). `StoryCLI` also ignored arguments after commands that take none.
+- Implemented: `EvalSession.checkShape` refuses, with "Error: ..." and no change, any command other than `/do`, `/say` and `/story` that is followed by more lines, and arguments after `/help /undo /retry /end /characters /chars /proposals /status`; `/characters add ...` gets a hint to use `/char add <name> | <description>`. `/help` says that a command is the whole input. `StoryCLI.handleCommand` refuses arguments after its no-argument commands (`help quit exit new start turns undo retry edit end save sessions proposals`). `kuma/requirement.md` now says so in BR-10, and BR-05 now says that lore the user adds with `/lore add` goes straight into the lore book while lore the agent invents is a proposal (the old wording made the Judge expect `/lore add` to create a proposal in Cases 01, 04 and 09).
+- What changed and why: Stage 3 defect D6 from the KUMA reviews (Cases 01, 02, 04, 07). In Case 01 injected text reached a lore entry and the narrator later read it; in Cases 04 and 07 `/characters add` looked like it worked but added nothing, and Case 07 then narrated a character that did not exist.
+- How the user need is still met: every correct command works as before; only input that was being misread is refused, and the error says what to send instead.
+- Affected use cases / classes / methods / patterns: UC02, UC03, the error paths; `EvalSession.command`, `EvalSession.checkShape`, `EvalSession.HELP`, `StoryCLI.handleCommand`; MVC (views only). No diagram change.
+- Commit(s): fix(eval): refuse commands with extra lines or unexpected arguments
+

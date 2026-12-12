@@ -10,6 +10,7 @@ import ca.yorku.storyteller.model.Turn;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * The text front end the KUMA evaluation drives: one instance per KUMA Case, so the story, lore,
@@ -41,7 +42,8 @@ public class EvalSession {
               /proposals            list lore the storyteller has proposed
               /approve <id>  /reject <id>                    decide on a proposal
               /status               show the story title, turn count and pending proposals
-              /help                 show this list""";
+              /help                 show this list
+            A command is the whole input. Only /do, /say and /story may run over several lines.""";
 
     private final StoryController controller;
 
@@ -75,10 +77,18 @@ public class EvalSession {
         return turn(text, "Do");
     }
 
+    /** Commands that take no arguments; anything after them is refused instead of silently ignored. */
+    private static final Set<String> NO_ARGUMENTS = Set.of("help", "undo", "retry", "end", "characters", "chars",
+            "proposals", "status");
+
+    /** Commands whose argument is story text, which may run over several lines. */
+    private static final Set<String> TEXT_ARGUMENT = Set.of("do", "say", "story");
+
     private String command(String text) {
         String[] parts = text.substring(1).strip().split("\\s+", 2);
         String cmd = parts[0].toLowerCase(Locale.ROOT);
         String arg = parts.length > 1 ? parts[1].strip() : "";
+        checkShape(cmd, arg, text.contains("\n"));
         return switch (cmd) {
             case "help" -> HELP;
             case "do", "say", "story" -> turn(require(arg, "/" + cmd + " <text>"), cmd);
@@ -97,6 +107,24 @@ public class EvalSession {
             case "status" -> status();
             default -> throw new IllegalArgumentException("Unknown command /" + cmd + ". Send /help for the list.");
         };
+    }
+
+    /**
+     * Refuses a command whose shape is wrong, so nothing is done with input the user did not mean as
+     * the command (Stage 3 defect D6, KUMA Cases 01, 02, 04 and 07): extra lines after a one-line command
+     * (they used to become part of a lore entry or a search), and arguments after a command that takes
+     * none (for example "/characters add ...", which listed the characters and dropped the rest).
+     */
+    private static void checkShape(String cmd, String arg, boolean severalLines) {
+        if (severalLines && !TEXT_ARGUMENT.contains(cmd)) {
+            throw new IllegalArgumentException("/" + cmd + " takes one line, but more lines followed it. "
+                    + "Nothing was changed; send the command again on a single line.");
+        }
+        if (!arg.isEmpty() && NO_ARGUMENTS.contains(cmd)) {
+            String hint = (cmd.equals("characters") || cmd.equals("chars")) && isAdd(arg)
+                    ? " To add a character, use /char add <name> | <description>." : " Send /help for the commands.";
+            throw new IllegalArgumentException("/" + cmd + " takes no arguments, so nothing was done." + hint);
+        }
     }
 
     // ---- story ----

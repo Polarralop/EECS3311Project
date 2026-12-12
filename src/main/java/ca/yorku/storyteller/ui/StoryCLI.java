@@ -26,6 +26,7 @@ import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Command-line front end with the same functionality as the GUI. It only reads commands, forwards
@@ -108,6 +109,10 @@ public class StoryCLI implements StoryObserver {
         }
     }
 
+    /** Commands that take no arguments; anything after them is refused instead of silently ignored. */
+    private static final Set<String> NO_ARGUMENTS = Set.of("help", "quit", "exit", "new", "start", "turns", "undo",
+            "retry", "edit", "end", "save", "sessions", "proposals");
+
     /** Handles one command line. Errors are printed and the loop carries on. */
     public void handleCommand(String line) {
         String[] words = line.strip().split("\\s+", 3);
@@ -116,6 +121,9 @@ public class StoryCLI implements StoryObserver {
         String rest = argAfterSub(line);
         String afterCmd = words.length > 1 ? line.strip().substring(words[0].length()).strip() : "";
         try {
+            if (words.length > 1 && NO_ARGUMENTS.contains(cmd)) {
+                throw new IllegalArgumentException("\"" + cmd + "\" takes no arguments, so nothing was done. Type \"help\".");
+            }
             switch (cmd) {
                 case "" -> { }
                 case "help" -> out.println(HELP);

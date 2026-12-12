@@ -280,11 +280,13 @@ class StoryCLITest {
 
                 n
                 frobnicate
+                undo all of it
                 help
                 """);
         assertTrue(r.output().contains("Error: Start a new story or load one first."));
         assertTrue(r.output().contains("Error: A lore entry needs a title."));
         assertTrue(r.output().contains("Error: Unknown command \"frobnicate\""));
+        assertTrue(r.output().contains("Error: \"undo\" takes no arguments, so nothing was done."));
         assertTrue(r.output().contains("Commands:"));
     }
 
