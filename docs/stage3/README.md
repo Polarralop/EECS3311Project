@@ -1,13 +1,15 @@
 # Stage 3 evidence
 
-Working record for the Stage 3 report (`stage3-report`, not written yet). Steps 2 to 5 of the Stage 3 instructions are done; steps 6 and 7 (the ten reviews, improvements) are not.
+Working record behind the Stage 3 report, [`stage3-report.docx`](../../stage3-report.docx) / [`.pdf`](../../stage3-report.pdf) in the repository root. All steps of the Stage 3 instructions are done: 2 to 4 in PR #12, 5 in PR #13, 6 and 7 in PR #14, 8 and 9 (the report, coverage, submission check) in the PR that added the report.
 
 | File | What it is | Report section |
 |---|---|---|
 | [README.md](README.md) (this file) | Steps 2 and 3: what was read, how the agent was connected, commands and results | 1, 2 |
 | [deterministic-tests.md](deterministic-tests.md), [test-run.txt](test-run.txt) | Step 4: test command, counts, test-to-class mapping, defects fixed | 3 |
+| [coverage/](coverage/README.md) | JaCoCo line and branch coverage of the 327-test run | 3 |
 | [agent-collaboration-log.md](agent-collaboration-log.md) | Representative coding-agent prompts and responses, and how each result was checked | 2 |
 | [kuma/](kuma/README.md) | Step 5: the ten official KUMA Cases, Judge reports, transcripts, raw evidence and first observations | 4 |
+| [kuma/reviews.md](kuma/reviews.md), [kuma/retest/](kuma/retest/) | Steps 6 and 7: Case reviews, defects D4 to D8, the two retest Cases and screenshots | 4, 5 |
 | [preflight/](preflight/) | Console output, transcripts and saved step files of the local preflight runs | 1, 3, 5 |
 | [../../kuma/README.md](../../kuma/README.md) | Build, preflight and evaluation commands | 1 |
 

@@ -56,4 +56,5 @@ At least 5 meaningful code commits per period (Toronto time). Report-only, forma
 | 5 | [a15cfcc](https://github.com/Polarralop/EECS3311Project/commit/a15cfcc) | feat(agent): open each new story with a narrated opening passage | F01, F04 (defect D4) |
 | 6 | [586d535](https://github.com/Polarralop/EECS3311Project/commit/586d535) | fix(agent): keep narration to the user's action and show plot events in full | F04, F05 (defects D5, D7, D8) |
 | 7 | [547fd1a](https://github.com/Polarralop/EECS3311Project/commit/547fd1a) | fix(eval): refuse commands with extra lines or unexpected arguments | F02, F03 (defect D6) |
+| 8 | [3682ec9](https://github.com/Polarralop/EECS3311Project/commit/3682ec9) | fix(agent): keep the opening passage in the story's person and tense | F01, F04 (D4 follow-up) |
 
