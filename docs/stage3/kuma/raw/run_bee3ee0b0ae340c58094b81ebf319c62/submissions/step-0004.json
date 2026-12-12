@@ -1,0 +1,131 @@
+{
+  "input_id": "step-5",
+  "status": "completed",
+  "output": "Story: The Signal Beneath the Waves. Turns: 1. Lore entries: 1. Characters: 0. Pending proposals: 0.",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_bee3ee0b0ae340c58094b81ebf319c62",
+      "case_id": "case_7d428b45acb44e0090a2c4a1ba368be6",
+      "input_id": "step-5",
+      "spans": [
+        {
+          "trace_id": "fa9bf0647062dde8e306694946105ebd",
+          "span_id": "b1cbea18a8217d93",
+          "parent_span_id": null,
+          "name": "invoke_agent storyteller",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1797114709881931774,
+          "end_time_unix_nano": 1797114709885851661,
+          "duration_nano": 3919887,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "ai-interactive-storyteller",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "ca.yorku.storyteller.eval",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_bee3ee0b0ae340c58094b81ebf319c62",
+      "input_id": "step-5",
+      "step_id": "step-5",
+      "submission_id": "submission-416a93cdf770261486065302d6f99337",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "f4dfc62411fd6e24d6a05503a3fd2fd8ff8fbd5cdf0d7ca21ecd28a5b7cc9a4e",
+          "size_bytes": 790,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "33230e65884feb7bd161d7cebffb7e7daa6a8dfa1dabc7f1aafc9049b29b53f0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

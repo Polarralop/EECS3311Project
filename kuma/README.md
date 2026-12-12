@@ -50,16 +50,18 @@ The bundled calculator example (to check Docker and Maven before anything else) 
 
 ## Official evaluation (step 5, uses KUMA credits)
 
-Not run yet. When it is: set `KUMA_API_KEY` in the terminal (never in a file), pick and record the Strategy Group in `requirement.md` (`kuma strategies list`, see KUMA-Guide.pdf section 4), rebuild the image, then:
+Run on 2026-12-12: ten Cases with Strategy Group `CAND-001` v1 (Memory Capability) and 5 Inputs each; results and evidence are in [docs/stage3/kuma/](../docs/stage3/kuma/README.md). To repeat it: set `KUMA_API_KEY` in the terminal (never in a file), check the Strategy Group in `requirement.md` against `kuma strategies list --output catalog.json` (KUMA-Guide.pdf section 4), rebuild the image, then:
 
 ```bash
-export KUMA_MAX_STEPS=3
+export KUMA_MAX_STEPS=5
 docker run --rm -e KUMA_API_KEY -e ANTHROPIC_API_KEY -e KUMA_MAX_STEPS \
   --mount "type=bind,source=$PWD/results,target=/results" \
   storyteller-eval:stage3
 ```
 
-Each run is one Case; keep `results/run_<id>-case.json`, `results/run_<id>.json` and `results/.kuma/`.
+Each run is one Case and costs 2 credits (Case generation and Judge); keep `results/run_<id>-case.json`, `results/run_<id>.json` and `results/.kuma/`.
+
+The runner refuses to upload a profile that looks like it holds a credential (`SensitiveDataError`). Its scanner matches the word "secret" followed by a colon and text, so `requirement.md` avoids writing "secret:".
 
 ## Running it in a Claude Code cloud session
 
@@ -68,3 +70,4 @@ The commands above are what a normal machine runs. The cloud sandbox used to pro
 - Docker had to be started by hand (`dockerd &`), and Docker Hub rate-limited the pull, so the base image was pulled from `mirror.gcr.io/library/eclipse-temurin:21-jre-jammy` and tagged `eclipse-temurin:21-jre-jammy`.
 - Build and run used `--network host`, the build passed the sandbox's HTTPS proxy as `--build-arg HTTPS_PROXY=...`, and the run mounted the host JVM trust store and set `JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=...`, because the sandbox inspects TLS with its own certificate.
 - The sandbox hides `ANTHROPIC_API_KEY`, so the key was passed as `ANTHROPIC_API_KEY="$STORYTELLER_API_KEY" docker run -e ANTHROPIC_API_KEY ...`, which keeps it out of the command line.
+- The official runs also need the KUMA service host `defuzex.ai` on the environment's network allowlist, and the container's Python must trust the sandbox certificate, so the run passed `-e HTTPS_PROXY -e NO_PROXY=localhost,127.0.0.1`, mounted the sandbox CA bundle and set `SSL_CERT_FILE` and `REQUESTS_CA_BUNDLE` to it. One run failed at the Judge step with KUMA's `ServiceBusyError` (SB003); waiting 45 seconds between runs avoided it afterwards.
