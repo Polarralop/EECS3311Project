@@ -19,7 +19,9 @@ public class OpeningModeStrategy implements InputModeStrategy {
     public String frame(String openingSituation) {
         return "The story is just beginning. Write its opening passage: set the scene from this opening situation "
                 + "and bring the world to life around the user's character.\n" + openingSituation.strip()
-                + "\nThe user's character has not acted yet, so do not have them do, say, decide or feel anything "
-                + "beyond what the situation already states. End at a moment where the user can take the first turn.";
+                + "\nWrite in the same person and tense as the opening situation (usually \"you\", present tense), "
+                + "as the turns that follow will be. The user's character has not acted yet, so do not have them do, "
+                + "say, decide or feel anything beyond what the situation already states. End at a moment where the "
+                + "user can take the first turn.";
     }
 }

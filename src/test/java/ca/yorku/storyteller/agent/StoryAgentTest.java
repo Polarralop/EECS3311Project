@@ -297,6 +297,7 @@ class StoryAgentTest {
         assertTrue(prompt.contains("## This turn (Opening mode)"));
         assertTrue(prompt.contains("Mira waits at the gate."), "framed from the opening situation");
         assertTrue(prompt.contains("has not acted yet"));
+        assertTrue(prompt.contains("same person and tense as the opening situation"));
         assertTrue(prompt.contains("Hidden plot guidance"), "the opening can steer towards the first event");
         assertEquals(4, first.getTools().size());
         assertTrue(session.getTurns().isEmpty(), "openStory returns the passage; it does not add a turn");

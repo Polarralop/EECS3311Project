@@ -1,6 +1,6 @@
 # Official KUMA evaluation (Stage 3 step 5)
 
-Ten official KUMA Cases were generated, run and judged on 2026-12-12 (Toronto time, 17:29 to 18:06) against the storyteller at commit `8679ca8` (main after PR #12) plus the profile change in this folder's commit. Every Case ended with `Run state: report_ready`. The Judge outcomes below are copied unchanged from the reports, including every `issue`; the ten individual reviews (step 6) and the improvements (step 7) are not written yet.
+Ten official KUMA Cases were generated, run and judged on 2026-12-12 (Toronto time, 17:29 to 18:06) against the storyteller at commit `8679ca8` (main after PR #12) plus the profile change in this folder's commit. Every Case ended with `Run state: report_ready`. The Judge outcomes below are copied unchanged from the reports, including every `issue`; the ten individual reviews (step 6), the fixes and the two retest Cases (step 7) are in [reviews.md](reviews.md).
 
 ## Setup
 
