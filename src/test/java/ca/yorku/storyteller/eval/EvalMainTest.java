@@ -69,7 +69,7 @@ class EvalMainTest {
     @Test
     void eachInputGetsOneResponseWithItsIdAndStateCarriesAcrossInputs() throws Exception {
         llm.enqueue(LLMResponse.ofText("{\"title\": \"Heist\", \"premise\": \"A theft.\", \"setting\": \"A city\"}"))
-                .enqueue(LLMResponse.ofText("{\"events\": [\"A betrayal.\"]}"))
+                .enqueue(LLMResponse.ofText("{\"events\": [\"A betrayal.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."))
                 .enqueue(LLMResponse.ofText("You climb.\nThe wall is warm."));
         int code = run("{\"id\":\"1\",\"input\":\"A heist story.\"}",
                 "{\"id\":\"2\",\"input\":\"I climb the wall.\"}",

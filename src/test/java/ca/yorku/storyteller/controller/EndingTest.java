@@ -35,7 +35,7 @@ class EndingTest {
     @BeforeEach
     void setUp() {
         controller = new StoryController(new JsonSessionRepository(dir), StoryAgent.create(llm));
-        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}"));
+        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         controller.startStory(new Scenario("Ashfall", "A courier.", "", "A city", ""), "");
         session = controller.getSession();
         controller.addObserver(notifications::add);
@@ -45,7 +45,8 @@ class EndingTest {
     private void reachTheLastEvent() {
         llm.enqueue(LLMResponse.ofToolCalls("", List.of(new LLMToolCall("u", "update_plot",
                         Map.of("action", "reached", "event_id", "E1")))))
-                .enqueue(LLMResponse.ofText("A thief snatches the letter."));
+                .enqueue(LLMResponse.ofText("A thief snatches the letter."
+                        + " The lamp gutters, the shutters bang in the wind, and by the time the guards run up the stairs there is nothing left on the desk but a ring of wax where the seal used to be, and a window swinging open on the dark."));
         controller.submitTurn("guard the letter", "do");
     }
 
@@ -71,7 +72,8 @@ class EndingTest {
         reachTheLastEvent();
         llm.enqueue(LLMResponse.ofToolCalls("", List.of(new LLMToolCall("u", "update_plot",
                         Map.of("action", "reached", "event_id", "E1")))))
-                .enqueue(LLMResponse.ofText("The letter is gone."));
+                .enqueue(LLMResponse.ofText("The letter is gone."
+                        + " The lamp gutters, the shutters bang in the wind, and by the time the guards run up the stairs there is nothing left on the desk but a ring of wax where the seal used to be, and a window swinging open on the dark."));
         controller.retryTurn();
         assertTrue(controller.isEndingSuggested());
     }

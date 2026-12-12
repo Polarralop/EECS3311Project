@@ -24,11 +24,14 @@ public class UpdatePlotTool implements AgentTool {
     /** A revision longer than this is refused, so the story cannot be stretched without end. */
     public static final int MAX_NEW_EVENTS = 6;
 
+    /** The tool's name, as the model calls it. */
+    public static final String NAME = "update_plot";
+
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Override
     public String getName() {
-        return "update_plot";
+        return NAME;
     }
 
     @Override
@@ -81,6 +84,7 @@ public class UpdatePlotTool implements AgentTool {
         if (expected.isPresent() && !expected.get().getId().equalsIgnoreCase(eventId)) {
             sb.append(" It was reached ahead of ").append(expected.get().getId()).append(", which is still pending.");
         }
+        sb.append(" This turn's narration must show it happening.");
         sb.append(nextLine(plot));
         return ToolResult.ok(sb.toString());
     }

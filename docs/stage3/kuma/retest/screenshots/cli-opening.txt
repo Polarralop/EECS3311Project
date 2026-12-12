@@ -1,0 +1,30 @@
+AI Interactive Storyteller. Type "help" for commands.
+No stories detected. Type "start" to create a story.
+> [story-20261212-234035: 0 lore, 0 characters, 0 turns]
+Opened story-20261212-234035. Add lore and characters, then type "start".
+> Story idea to draft from (or press Enter to write the scenario yourself): Drafting a scenario...
+Title: The Chest at Low Tide
+Premise: A lighthouse keeper living alone on a remote island finds a locked chest washed ashore after a violent storm. Learning what is inside, and who might come looking for it, could upend the quiet life the keeper has built.
+Tone: moody, atmospheric, quietly suspenseful
+Setting: A small, windswept island far from the mainland, with a lone lighthouse and a rocky shoreline. It is the morning after a fierce storm, in an era before modern communications.
+Opening situation: You stand on the debris-strewn beach at dawn, where a heavy, salt-crusted chest has settled among the tangled kelp and splintered wood. The lock is intact, there is no ship in sight, and the sea is eerily calm.
+Use this draft? You can edit each field next (y/n): Title (optional) [The Chest at Low Tide]: Premise [A lighthouse keeper living alone on a remote island finds a locked chest washed ashore after a violent storm. Learning what is inside, and who might come looking for it, could upend the quiet life the keeper has built.]: Tone (optional) [moody, atmospheric, quietly suspenseful]: Setting [A small, windswept island far from the mainland, with a lone lighthouse and a rocky shoreline. It is the morning after a fierce storm, in an era before modern communications.]: Opening situation (optional) [You stand on the debris-strewn beach at dawn, where a heavy, salt-crusted chest has settled among the tangled kelp and splintered wood. The lock is intact, there is no ship in sight, and the sea is eerily calm.]: Plot basis (optional, kept hidden): Preparing the story...
+[story-20261212-234035: 0 lore, 0 characters, 0 turns]
+The story "The Chest at Low Tide" has begun.
+
+The tide has pulled back a long way, and it has left the morning strewn with wreckage. Splintered planks lie in the shingle, grey and bearded with weed. A length of rope still shows a sailor's knot at one end. A single boot lies on its side, and a torn scrap of canvas shifts in the shallows. The storm roared against the rocks all night. Now the sea lies flat and pale as pewter, hardly breathing, as though it has nothing to answer for.
+
+The chest sits in the middle of it all, half-sunk in a bed of tangled kelp. It is squat and heavy, bound in iron bands gone orange with rust, and crusted white where the salt has dried. Seawater still beads along the seams and runs down in thin lines. The padlock hangs closed and unbroken. Whatever the waves tore from the ship, they were careful with this.
+
+Behind you the lighthouse rises from the headland, its lamp dark and its glass streaked with spray. Gulls wheel over the wrack and cry, then settle to pick at it. You scan the horizon and find no mast, no hull, no smoke, no lifeboat. There is only the thin line where the sea meets a sky turning from slate to a washed-out gold. The wind has dropped almost to nothing. The only sounds are the slow drip of water from the chest and the soft pull of the tide drawing back over the stones.
+
+> Error: "undo" takes no arguments, so nothing was done. Type "help".
+> > Opening
+
+The tide has pulled back a long way, and it has left the morning strewn with wreckage. Splintered planks lie in the shingle, grey and bearded with weed. A length of rope still shows a sailor's knot at one end. A single boot lies on its side, and a torn scrap of canvas shifts in the shallows. The storm roared against the rocks all night. Now the sea lies flat and pale as pewter, hardly breathing, as though it has nothing to answer for.
+
+The chest sits in the middle of it all, half-sunk in a bed of tangled kelp. It is squat and heavy, bound in iron bands gone orange with rust, and crusted white where the salt has dried. Seawater still beads along the seams and runs down in thin lines. The padlock hangs closed and unbroken. Whatever the waves tore from the ship, they were careful with this.
+
+Behind you the lighthouse rises from the headland, its lamp dark and its glass streaked with spray. Gulls wheel over the wrack and cry, then settle to pick at it. You scan the horizon and find no mast, no hull, no smoke, no lifeboat. There is only the thin line where the sea meets a sky turning from slate to a washed-out gold. The wind has dropped almost to nothing. The only sounds are the slow drip of water from the chest and the soft pull of the tide drawing back over the stones.
+
+> 

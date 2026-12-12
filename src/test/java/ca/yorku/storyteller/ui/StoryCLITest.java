@@ -78,7 +78,7 @@ class StoryCLITest {
 
     @Test
     void startAsksForTheScenarioAndNeverPrintsThePlan() {
-        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}"));
+        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         Run r = run("""
                 new
                 start
@@ -92,6 +92,7 @@ class StoryCLITest {
                 """);
         assertTrue(r.output().contains("Preparing the story..."));
         assertTrue(r.output().contains("The story \"A courier carries a forbidden letter\" has begun."));
+        assertTrue(r.output().contains("The lamps of the city flicker as the story opens."), "the opening passage is printed");
         assertFalse(r.output().contains("The letter is stolen"));
         assertFalse(r.output().contains("a betrayal"));
         assertEquals(1, r.controller().getSession().getPlot().getEvents().size());
@@ -101,7 +102,7 @@ class StoryCLITest {
     void startCanDraftTheScenarioAndLetTheUserEditIt() {
         llm.enqueue(LLMResponse.ofText("{\"title\": \"Ashfall\", \"premise\": \"A courier carries a letter.\", "
                         + "\"tone\": \"grim\", \"setting\": \"A city under snow.\", \"openingSituation\": \"\"}"))
-                .enqueue(LLMResponse.ofText("{\"events\": [\"E\"]}"));
+                .enqueue(LLMResponse.ofText("{\"events\": [\"E\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         Run r = run("""
                 start
                 a courier in a snowy city
@@ -137,7 +138,7 @@ class StoryCLITest {
 
     /** Queues a one-event plan for the start command; call it before queueing the turns. */
     private FakeLLMClient withPlan() {
-        return llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}"));
+        return llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
     }
 
     /** Starts a story (the plan must be queued with {@link #withPlan()}), then runs the rest of the script. */
@@ -279,11 +280,13 @@ class StoryCLITest {
 
                 n
                 frobnicate
+                undo all of it
                 help
                 """);
         assertTrue(r.output().contains("Error: Start a new story or load one first."));
         assertTrue(r.output().contains("Error: A lore entry needs a title."));
         assertTrue(r.output().contains("Error: Unknown command \"frobnicate\""));
+        assertTrue(r.output().contains("Error: \"undo\" takes no arguments, so nothing was done."));
         assertTrue(r.output().contains("Commands:"));
     }
 
@@ -338,7 +341,8 @@ class StoryCLITest {
     void theStorytellerSuggestsAnEndingWhenThePlanIsComplete() {
         withPlan().enqueue(LLMResponse.ofToolCalls("", List.of(new LLMToolCall("u", "update_plot",
                         Map.of("action", "reached", "event_id", "E1")))))
-                .enqueue(LLMResponse.ofText("A thief takes the letter."))
+                .enqueue(LLMResponse.ofText("A thief takes the letter."
+                        + " The lamp gutters, the shutters bang in the wind, and by the time the guards run up the stairs there is nothing left on the desk but a ring of wax where the seal used to be, and a window swinging open on the dark."))
                 .enqueue(LLMResponse.ofText("You watch the thief vanish into the snow."));
         Run r = started("do guard the letter\ny\nturns\ndo follow\n");
         String out = r.output();

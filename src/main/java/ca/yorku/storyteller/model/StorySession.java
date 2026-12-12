@@ -30,6 +30,7 @@ public class StorySession {
     private int summarizedUpTo;
     private int nextProposalNumber = 1;
     private String ending = "";
+    private Turn opening;
 
     /** Front ends watching this session. Transient: observers are never saved (F11). */
     private transient List<StoryObserver> observers = new ArrayList<>();
@@ -103,6 +104,21 @@ public class StorySession {
 
     public void setPlot(Plot plot) {
         this.plot = plot;
+    }
+
+    // ---- opening passage (F01) ----
+
+    /**
+     * The narrated opening passage written when the story started, or null if there is none (a story
+     * saved before Stage 3, or one whose opening could not be written). It is not one of the turns: it
+     * cannot be undone, retried or edited, and the turn count does not include it.
+     */
+    public Turn getOpening() {
+        return opening;
+    }
+
+    public void setOpening(Turn opening) {
+        this.opening = opening;
     }
 
     // ---- turns (F04, F10) ----

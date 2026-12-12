@@ -56,6 +56,8 @@ public class MemoryManager {
         StringBuilder sb = new StringBuilder();
         if (!session.getSummary().isBlank()) {
             sb.append("Summary of earlier events:\n").append(session.getSummary().strip()).append("\n\n");
+        } else if (session.getOpening() != null) {
+            sb.append("Opening passage:\n").append(session.getOpening().getNarration().strip()).append("\n\n");
         }
         List<Turn> turns = session.getTurns();
         int start = Math.min(session.getSummarizedUpTo(), turns.size() - recentTurnLimit);

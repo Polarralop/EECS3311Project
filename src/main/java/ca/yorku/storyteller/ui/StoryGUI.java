@@ -738,6 +738,16 @@ public class StoryGUI implements StoryObserver {
         if (sc != null && !sc.getOpeningSituation().isEmpty()) {
             sb.append(sc.getOpeningSituation()).append("\n\n");
         }
+        Turn opening = session.getOpening();
+        if (opening != null) {
+            sb.append(opening.getNarration()).append("\n\n");
+            for (String w : opening.getWarnings()) {
+                sb.append("[Warning: ").append(w).append("]\n");
+            }
+            if (!opening.getWarnings().isEmpty()) {
+                sb.append('\n');
+            }
+        }
         for (Turn t : session.getTurns()) {
             sb.append("> ").append(t.getModeName()).append(": ").append(t.getUserInput()).append("\n\n")
                     .append(t.getNarration()).append("\n\n");
@@ -896,11 +906,11 @@ public class StoryGUI implements StoryObserver {
         Scenario scenario = new Scenario(scenarioTitle.getText(), scenarioPremise.getText(), scenarioTone.getText(),
                 scenarioSetting.getText(), scenarioOpening.getText());
         String basis = plotBasis.getText();
-        runInBackground("Preparing the story...", () -> {
-            controller.startStory(scenario, basis);
-            return controller.getSession();
-        }, started -> {
+        runInBackground("Preparing the story...", () -> controller.startStory(scenario, basis), opened -> {
             closeStartForm();
+            if (!opened) {
+                showError("The storyteller could not write the opening passage. Take the first turn from the opening situation.");
+            }
             for (JTextField f : List.of(scenarioIdea, scenarioTitle, scenarioTone)) {
                 f.setText("");
             }

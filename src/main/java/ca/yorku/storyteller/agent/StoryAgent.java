@@ -46,6 +46,13 @@ public class StoryAgent {
     /** Model calls allowed in one turn before the agent gives up, so a confused model cannot loop forever. */
     static final int MAX_TOOL_ROUNDS = 8;
 
+    /** A final reply shorter than this is a stray line, not the two-to-four-paragraph passage asked for. */
+    static final int MIN_NARRATION_CHARS = 200;
+
+    static final String TOO_SHORT = "That reply is too short to be this turn's narration. Write the full passage "
+            + "now: two to four paragraphs that show what happens, in the story's tone. Do not add actions or "
+            + "words for the user's character.";
+
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final LLMClient llm;
@@ -191,13 +198,36 @@ public class StoryAgent {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("Type something for the turn first.");
         }
+        return narrate(session, session.nextTurnNumber(), input, input.strip(), mode);
+    }
+
+    /**
+     * Writes the opening passage of a story that has just started (F01): the narrator sets the scene from
+     * the scenario's opening situation, with the same tools, hidden plot guidance and consistency check
+     * as a turn. The result is returned as turn number 0 with no user input; the caller stores it as the
+     * session's opening, not as a turn.
+     *
+     * @throws IllegalStateException if the story has no scenario
+     * @throws LLMException if the model declines, fails or never finishes the passage
+     */
+    public Turn openStory(StorySession session) {
+        Scenario scenario = session.getScenario();
+        if (scenario == null) {
+            throw new IllegalStateException("Start a story before writing its opening.");
+        }
+        String situation = scenario.getOpeningSituation().isBlank()
+                ? "Choose a fitting first scene from the premise and setting." : scenario.getOpeningSituation();
+        return narrate(session, 0, situation, "", new OpeningModeStrategy());
+    }
+
+    /** Builds the turn prompt, runs the tool-use loop and checks the narration against the lore. */
+    private Turn narrate(StorySession session, int number, String input, String userInput, InputModeStrategy mode) {
         String prompt = buildTurnPrompt(session, input, mode);
         LLMRequest request = new LLMRequest(systemPrompt, List.of(LLMMessage.user(prompt)), tools.schemas());
         Set<String> usedLore = new LinkedHashSet<>();
         String narration = runToolLoop(request, session, usedLore).strip();
         List<String> warnings = checker.check(narration, session, usedLore);
-        return new Turn(session.nextTurnNumber(), mode.getName(), input.strip(), narration,
-                List.copyOf(usedLore), warnings);
+        return new Turn(number, mode.getName(), userInput, narration, List.copyOf(usedLore), warnings);
     }
 
     /**
@@ -209,21 +239,35 @@ public class StoryAgent {
      * text it wrote during the loop, so a finished turn is not reported as "no narration" (Stage 3
      * defect D1, found by the KUMA preflight).
      *
+     * <p>If the model has moved the hidden plot with update_plot and then ends with a reply shorter than
+     * {@link #MIN_NARRATION_CHARS}, a stray line rather than the passage that shows the event, it is asked
+     * once to write the full passage (Stage 3 defect D5, KUMA Case 09: after update_plot the reply was
+     * one sentence). The longer of the two replies is kept.
+     *
      * @return the narration
      */
     private String runToolLoop(LLMRequest request, StorySession session, Set<String> usedLore) {
         String latestText = "";
+        boolean askedForMore = false;
+        boolean plotUpdated = false;
         for (int round = 0; round < MAX_TOOL_ROUNDS; round++) {
             LLMResponse reply = llm.generate(request);
             if (reply.isRefused()) {
                 throw new LLMException("Claude declined to continue the story with that input. Try rephrasing it.");
             }
-            if (!reply.getText().isBlank()) {
-                latestText = reply.getText();
+            String text = reply.getText().strip();
+            if (!text.isEmpty() && (text.length() >= latestText.length() || !askedForMore)) {
+                latestText = text;
             }
             if (!reply.hasToolCalls()) {
                 if (latestText.isBlank()) {
                     throw new LLMException("Claude returned no narration. Try again.");
+                }
+                if (plotUpdated && latestText.length() < MIN_NARRATION_CHARS && !askedForMore
+                        && round + 1 < MAX_TOOL_ROUNDS) {
+                    askedForMore = true;
+                    request = request.withMessages(reply.getAssistantMessage(), LLMMessage.user(TOO_SHORT));
+                    continue;
                 }
                 return latestText;
             }
@@ -232,6 +276,7 @@ public class StoryAgent {
                 ToolResult result = tools.execute(new ToolCall(c.id(), c.name(), c.arguments()), session);
                 if (result.success()) {
                     usedLore.addAll(result.loreIds());
+                    plotUpdated |= UpdatePlotTool.NAME.equals(c.name());
                 }
                 results.add(new LLMToolResult(c.id(), result.content(), !result.success()));
             }

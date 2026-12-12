@@ -52,4 +52,8 @@ At least 5 meaningful code commits per period (Toronto time). Report-only, forma
 | 1 | [0d3a18b](https://github.com/Polarralop/EECS3311Project/commit/0d3a18b) | feat(eval): add the text session the KUMA evaluation drives | F01, F02, F03, F04, F05, F07, F10, F12 (evaluation entry) |
 | 2 | [7a45870](https://github.com/Polarralop/EECS3311Project/commit/7a45870) | feat(eval): run the agent from java -jar --eval-session with trace export | Evaluation entry, trace evidence |
 | 3 | [b024a35](https://github.com/Polarralop/EECS3311Project/commit/b024a35) | fix(agent): keep narration the model wrote alongside a tool call | F04 (defect D1) |
+| 4 | [48cbf28](https://github.com/Polarralop/EECS3311Project/commit/48cbf28) | test(eval): run the ten official KUMA cases and keep the evidence | Evaluation (step 5) |
+| 5 | [a15cfcc](https://github.com/Polarralop/EECS3311Project/commit/a15cfcc) | feat(agent): open each new story with a narrated opening passage | F01, F04 (defect D4) |
+| 6 | [586d535](https://github.com/Polarralop/EECS3311Project/commit/586d535) | fix(agent): keep narration to the user's action and show plot events in full | F04, F05 (defects D5, D7, D8) |
+| 7 | [547fd1a](https://github.com/Polarralop/EECS3311Project/commit/547fd1a) | fix(eval): refuse commands with extra lines or unexpected arguments | F02, F03 (defect D6) |
 
