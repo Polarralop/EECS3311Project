@@ -44,3 +44,12 @@ At least 5 meaningful code commits per period (Toronto time). Report-only, forma
 | 11 | [29010dd](https://github.com/Polarralop/EECS3311Project/commit/29010dd) | feat(ui): give StoryGUI a deep blue-purple palette with layered shades | GUI look (StoryTheme) |
 | 12 | [6af4015](https://github.com/Polarralop/EECS3311Project/commit/6af4015) | feat(ui): move lore, characters and used lore into a collapsible sidebar | F02, F03, F04, F07, F09 (GUI) |
 | 13 | [31d9c33](https://github.com/Polarralop/EECS3311Project/commit/31d9c33) | feat(ui): set New apart in the sidebar editors and rename the recap heading | F02, F03, F09 (GUI) |
+
+## Stage 3 (no weekly minimum)
+
+| # | Commit | Summary | Features |
+|---|---|---|---|
+| 1 | [0d3a18b](https://github.com/Polarralop/EECS3311Project/commit/0d3a18b) | feat(eval): add the text session the KUMA evaluation drives | F01, F02, F03, F04, F05, F07, F10, F12 (evaluation entry) |
+| 2 | [7a45870](https://github.com/Polarralop/EECS3311Project/commit/7a45870) | feat(eval): run the agent from java -jar --eval-session with trace export | Evaluation entry, trace evidence |
+| 3 | [b024a35](https://github.com/Polarralop/EECS3311Project/commit/b024a35) | fix(agent): keep narration the model wrote alongside a tool call | F04 (defect D1) |
+

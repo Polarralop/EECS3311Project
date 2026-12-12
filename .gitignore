@@ -54,3 +54,7 @@ saves/
 tools/demo-video/build/
 tools/demo-video/work/
 tools/demo-video/out/
+
+# KUMA evaluation (kuma/): the copied JAR and local run output. Shareable evidence goes in docs/stage3/.
+kuma/my-agent.jar
+kuma/results/

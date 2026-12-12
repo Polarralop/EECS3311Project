@@ -149,6 +149,32 @@ class StoryAgentTest {
         assertThrows(LLMException.class, () -> agent.takeTurn(session, "x", new DoModeStrategy()));
     }
 
+    /** Stage 3 defect D1: narration sent with a tool call, then an empty final reply (seen in the KUMA preflight). */
+    @Test
+    void narrationWrittenAlongsideAToolCallIsKeptWhenTheFinalReplyIsEmpty() {
+        llm.enqueue(LLMResponse.ofToolCalls("Mira slips through the gate.",
+                        List.of(call("a", "search_lore", Map.of("query", "gate")))))
+                .enqueue(LLMResponse.ofToolCalls("", List.of(call("b", "get_character", Map.of("name", "Mira")))))
+                .enqueue(LLMResponse.ofText("")).enqueue(CLEAN);
+        Turn t = agent.takeTurn(session, "slip through", new DoModeStrategy());
+        assertEquals("Mira slips through the gate.", t.getNarration());
+    }
+
+    @Test
+    void theFinalReplysTextWinsOverEarlierText() {
+        llm.enqueue(LLMResponse.ofToolCalls("Let me check the lore.", List.of(call("a", "search_lore", Map.of("query", "x")))))
+                .enqueue(LLMResponse.ofText("The snow keeps falling.")).enqueue(CLEAN);
+        assertEquals("The snow keeps falling.", agent.takeTurn(session, "wait", new DoModeStrategy()).getNarration());
+    }
+
+    @Test
+    void toolRoundsWithNoTextAtAllAreStillAnError() {
+        llm.enqueue(LLMResponse.ofToolCalls("  ", List.of(call("a", "search_lore", Map.of("query", "x")))))
+                .enqueue(LLMResponse.ofText(""));
+        LLMException e = assertThrows(LLMException.class, () -> agent.takeTurn(session, "x", new DoModeStrategy()));
+        assertTrue(e.getMessage().contains("no narration"));
+    }
+
     @Test
     void aModelThatNeverStopsCallingToolsIsCutOff() {
         for (int i = 0; i < StoryAgent.MAX_TOOL_ROUNDS; i++) {
