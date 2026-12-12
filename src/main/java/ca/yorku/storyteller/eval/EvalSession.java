@@ -103,16 +103,18 @@ public class EvalSession {
 
     private String start(String idea) {
         Scenario scenario = controller.generateScenario(idea);
-        controller.startStory(scenario, "");
+        boolean opened = controller.startStory(scenario, "");
         Scenario s = controller.getSession().getScenario();
         StringBuilder sb = new StringBuilder("Started a new story: ").append(s.getTitle()).append('\n');
         appendField(sb, "Premise", s.getPremise());
         appendField(sb, "Tone", s.getTone());
         appendField(sb, "Setting", s.getSetting());
         appendField(sb, "Opening", s.getOpeningSituation());
-        sb.append("\nThe storyteller has planned where the story is going; that plan stays hidden. "
-                + "Say what your character does to take the first turn.");
-        return sb.toString();
+        if (!opened) {
+            return sb.append("\nThe storyteller could not write the opening passage this time. "
+                    + "Say what your character does to take the first turn.").toString();
+        }
+        return sb.append('\n').append(describeTurn(controller.getSession().getOpening())).toString();
     }
 
     private String turn(String input, String mode) {

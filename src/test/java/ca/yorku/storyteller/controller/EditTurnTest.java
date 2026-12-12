@@ -31,7 +31,7 @@ class EditTurnTest {
     @BeforeEach
     void setUp() {
         controller = new StoryController(new JsonSessionRepository(dir), StoryAgent.create(llm));
-        llm.enqueue(LLMResponse.ofText("{\"events\": [\"E\"]}"));
+        llm.enqueue(LLMResponse.ofText("{\"events\": [\"E\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         controller.startStory(new Scenario("T", "A courier.", "", "A city", ""), "");
         session = controller.getSession();
     }

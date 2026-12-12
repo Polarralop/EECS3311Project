@@ -190,8 +190,13 @@ public class StoryCLI implements StoryObserver {
         String basis = ask("Plot basis (optional, kept hidden)");
         Scenario scenario = new Scenario(title, premise, tone, setting, opening);
         out.println("Preparing the story...");
-        controller.startStory(scenario, basis);
+        boolean opened = controller.startStory(scenario, basis);
         out.println("The story \"" + controller.getSession().getScenario().getTitle() + "\" has begun.");
+        if (opened) {
+            printTurn(controller.getSession().getOpening(), true);
+        } else {
+            out.println("The storyteller could not write the opening passage. Take the first turn from the opening situation.");
+        }
     }
 
     // ---- story turns (F04, F10) ----
@@ -335,9 +340,13 @@ public class StoryCLI implements StoryObserver {
 
     private void printTurns() {
         StorySession s = controller.getSession();
-        if (s == null || s.getTurns().isEmpty()) {
+        if (s == null || (s.getTurns().isEmpty() && s.getOpening() == null)) {
             out.println("No turns yet.");
             return;
+        }
+        if (s.getOpening() != null) {
+            out.println("> Opening");
+            printTurn(s.getOpening(), false);
         }
         for (Turn t : s.getTurns()) {
             out.println("> " + t.getModeName() + ": " + t.getUserInput());

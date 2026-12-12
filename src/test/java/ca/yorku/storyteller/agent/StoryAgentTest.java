@@ -268,4 +268,49 @@ class StoryAgentTest {
         assertThrows(IllegalArgumentException.class, () -> agent.generateScenario(" "));
         assertEquals(1, llm.getRequests().size());
     }
+
+    // ---- opening passage (F01, Stage 3) ----
+
+    private static final String PASSAGE = "Snow drifts against the gate, and the watchmen stamp their boots in the "
+            + "cold. Lantern light spills across the cobbles, catching the frost on every iron spike. Somewhere beyond "
+            + "the wall a bell begins to toll, slow and uneven, as if whoever pulls the rope is in no hurry at all.";
+
+    @Test
+    void openStoryNarratesTheOpeningSituationAsTurnZeroWithTheSameToolsAndGuidance() {
+        session.setPlot(new Plot("", List.of(new PivotalEvent("E1", "The letter is stolen."))));
+        llm.enqueue(LLMResponse.ofToolCalls("", List.of(call("a", "search_lore", Map.of("query", "ashfall")))))
+                .enqueue(LLMResponse.ofText(PASSAGE)).enqueue(CLEAN);
+        Turn opening = agent.openStory(session);
+
+        assertEquals(0, opening.getNumber());
+        assertEquals("Opening", opening.getModeName());
+        assertEquals("", opening.getUserInput(), "the user has not typed anything yet");
+        assertEquals(PASSAGE, opening.getNarration());
+        assertEquals(List.of("L1"), opening.getUsedLoreIds());
+        LLMRequest first = llm.getRequests().get(0);
+        String prompt = first.getMessages().get(0).getText();
+        assertTrue(prompt.contains("## This turn (Opening mode)"));
+        assertTrue(prompt.contains("Mira waits at the gate."), "framed from the opening situation");
+        assertTrue(prompt.contains("has not acted yet"));
+        assertTrue(prompt.contains("Hidden plot guidance"), "the opening can steer towards the first event");
+        assertEquals(4, first.getTools().size());
+        assertTrue(session.getTurns().isEmpty(), "openStory returns the passage; it does not add a turn");
+    }
+
+    @Test
+    void openStoryNeedsAScenarioAndAFailedCallIsReported() {
+        assertThrows(IllegalStateException.class, () -> agent.openStory(new StorySession("empty")));
+        llm.enqueue(LLMResponse.ofRefusal());
+        assertThrows(LLMException.class, () -> agent.openStory(session));
+    }
+
+    @Test
+    void theOpeningPassageIsPartOfTheStorySoFarForLaterTurns() {
+        session.setOpening(new Turn(0, "Opening", "", PASSAGE, List.of(), List.of()));
+        llm.enqueue(LLMResponse.ofText(PASSAGE)).enqueue(CLEAN);
+        agent.takeTurn(session, "knock", new DoModeStrategy());
+        String prompt = llm.getRequests().get(0).getMessages().get(0).getText();
+        assertTrue(prompt.contains("Opening passage:\n" + PASSAGE));
+        assertFalse(prompt.contains("This is the first turn."));
+    }
 }

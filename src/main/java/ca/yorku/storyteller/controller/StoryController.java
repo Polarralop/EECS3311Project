@@ -110,13 +110,19 @@ public class StoryController {
 
     /**
      * Starts the story: checks the scenario, has the agent plan the hidden pivotal events, then opens
-     * the story with both. Lore and characters prepared in an empty, unstarted session are kept;
-     * otherwise a new session is created. The plan is never returned to the front end.
+     * the story with both and has the agent narrate the opening passage (F01). Lore and characters
+     * prepared in an empty, unstarted session are kept; otherwise a new session is created. The plan is
+     * never returned to the front end.
      *
+     * <p>The opening passage is stored as the session's opening, not as a turn, so it cannot be undone.
+     * If Claude cannot write it, the story still starts without it (the user can take the first turn
+     * from the opening situation) and this method returns false so the front end can say so.
+     *
+     * @return true if the opening passage was written
      * @throws IllegalArgumentException if the premise or setting is empty
      * @throws ca.yorku.storyteller.llm.LLMException if planning fails; no story is started
      */
-    public void startStory(Scenario scenario, String plotBasis) {
+    public boolean startStory(Scenario scenario, String plotBasis) {
         Scenario ready = scenario.readyToStart();
         Plot plot = agent.planPlot(ready, plotBasis);
         StorySession target = session;
@@ -125,12 +131,19 @@ public class StoryController {
         }
         target.setScenario(ready);
         target.setPlot(plot);
-        if (target == session) {
-            history.clear();
-            session.notifyObservers();
-        } else {
+        if (target != session) {
             switchTo(target);
         }
+        history.clear();
+        boolean opened;
+        try {
+            target.setOpening(agent.openStory(target));
+            opened = true;
+        } catch (LLMException e) {
+            opened = false;
+        }
+        target.notifyObservers();
+        return opened;
     }
 
     /** True once the current story has a scenario and can take turns. */

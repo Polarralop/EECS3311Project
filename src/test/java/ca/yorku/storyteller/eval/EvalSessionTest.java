@@ -30,6 +30,8 @@ class EvalSessionTest {
             + "\"setting\": \"A desert city\", \"openingSituation\": \"A client waits for an answer.\"}");
     private static final LLMResponse PLAN = LLMResponse.ofText(
             "{\"events\": [\"SECRET-ONE: the crown is a forgery.\", \"SECRET-TWO: the client betrays her.\"]}");
+    private static final LLMResponse OPENING = LLMResponse.ofText(
+            "Heat shimmers over the rooftops of the desert city, and a client waits in the shade for an answer.");
     private static final LLMResponse CLEAN = LLMResponse.ofText("{\"contradictions\": []}");
 
     @TempDir
@@ -47,7 +49,7 @@ class EvalSessionTest {
     }
 
     private void startStory() {
-        llm.enqueue(SCENARIO).enqueue(PLAN);
+        llm.enqueue(SCENARIO).enqueue(PLAN).enqueue(OPENING);
         eval.answer("A thief steals a cursed crown.");
     }
 
@@ -55,13 +57,16 @@ class EvalSessionTest {
 
     @Test
     void theFirstPlainInputStartsAStoryAndShowsTheScenarioButNotThePlan() {
-        llm.enqueue(SCENARIO).enqueue(PLAN);
+        llm.enqueue(SCENARIO).enqueue(PLAN).enqueue(OPENING);
         String reply = eval.answer("A thief steals a cursed crown.");
         assertTrue(reply.startsWith("Started a new story: The Ember Crown Heist"), reply);
         assertTrue(reply.contains("Premise: A thief is hired to steal a crown."));
         assertTrue(reply.contains("Opening: A client waits for an answer."));
+        assertTrue(reply.contains("Heat shimmers over the rooftops"), "the opening narration follows the scenario");
         assertFalse(reply.contains("SECRET"), "the pivotal events stay hidden");
+        assertFalse(reply.toLowerCase().contains("plan"), "the reply does not even hint at a plan");
         assertTrue(controller.isStarted());
+        assertEquals(0, controller.getSession().getTurns().size(), "the opening is not a turn");
         assertEquals("A thief steals a cursed crown.", llm.getRequests().get(0).getMessages().get(0).getText());
     }
 

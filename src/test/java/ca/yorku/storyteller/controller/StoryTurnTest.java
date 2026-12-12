@@ -43,7 +43,7 @@ class StoryTurnTest {
         controller = new StoryController(new JsonSessionRepository(dir), StoryAgent.create(llm));
         controller.newSession();
         controller.saveLoreEntry(new LoreEntry(null, "Ashfall", "A city under grey snow.", List.of(), true));
-        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\", \"The guild burns.\"]}"));
+        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The letter is stolen.\", \"The guild burns.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens.")).enqueue(CLEAN);
         controller.startStory(new Scenario("Ashfall", "A courier.", "", "A city", ""), "");
         session = controller.getSession();
         controller.addObserver(notifications::add);
@@ -110,7 +110,8 @@ class StoryTurnTest {
     void theModelSteersThePlotThroughUpdatePlotAndUndoPutsItBack() {
         llm.enqueue(LLMResponse.ofToolCalls("", List.of(new LLMToolCall("u", "update_plot",
                         Map.of("action", "reached", "event_id", "E1")))))
-                .enqueue(LLMResponse.ofText("A thief vanishes with the letter.")).enqueue(CLEAN);
+                .enqueue(LLMResponse.ofText("A thief vanishes with the letter."
+                        + " The lamp gutters, the shutters bang in the wind, and by the time the guards run up the stairs there is nothing left on the desk but a ring of wax where the seal used to be, and a window swinging open on the dark.")).enqueue(CLEAN);
         controller.submitTurn("guard the letter", "do");
         assertEquals(EventStatus.REACHED, session.getPlot().getEvents().get(0).getStatus());
         String guidance = llm.getRequests().get(1).getMessages().get(0).getText();

@@ -191,13 +191,36 @@ public class StoryAgent {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("Type something for the turn first.");
         }
+        return narrate(session, session.nextTurnNumber(), input, input.strip(), mode);
+    }
+
+    /**
+     * Writes the opening passage of a story that has just started (F01): the narrator sets the scene from
+     * the scenario's opening situation, with the same tools, hidden plot guidance and consistency check
+     * as a turn. The result is returned as turn number 0 with no user input; the caller stores it as the
+     * session's opening, not as a turn.
+     *
+     * @throws IllegalStateException if the story has no scenario
+     * @throws LLMException if the model declines, fails or never finishes the passage
+     */
+    public Turn openStory(StorySession session) {
+        Scenario scenario = session.getScenario();
+        if (scenario == null) {
+            throw new IllegalStateException("Start a story before writing its opening.");
+        }
+        String situation = scenario.getOpeningSituation().isBlank()
+                ? "Choose a fitting first scene from the premise and setting." : scenario.getOpeningSituation();
+        return narrate(session, 0, situation, "", new OpeningModeStrategy());
+    }
+
+    /** Builds the turn prompt, runs the tool-use loop and checks the narration against the lore. */
+    private Turn narrate(StorySession session, int number, String input, String userInput, InputModeStrategy mode) {
         String prompt = buildTurnPrompt(session, input, mode);
         LLMRequest request = new LLMRequest(systemPrompt, List.of(LLMMessage.user(prompt)), tools.schemas());
         Set<String> usedLore = new LinkedHashSet<>();
         String narration = runToolLoop(request, session, usedLore).strip();
         List<String> warnings = checker.check(narration, session, usedLore);
-        return new Turn(session.nextTurnNumber(), mode.getName(), input.strip(), narration,
-                List.copyOf(usedLore), warnings);
+        return new Turn(number, mode.getName(), userInput, narration, List.copyOf(usedLore), warnings);
     }
 
     /**

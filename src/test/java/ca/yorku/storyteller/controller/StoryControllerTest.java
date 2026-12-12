@@ -138,7 +138,7 @@ class StoryControllerTest {
     @Test
     void savedStoriesAreListedNewestFirstWithTheirTitles() throws Exception {
         assertTrue(controller.listSavedStories().isEmpty());
-        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The gate falls.\"]}"));
+        llm.enqueue(LLMResponse.ofText("{\"events\": [\"The gate falls.\"]}")).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         controller.startStory(new Scenario("Ember Road", "A courier.", "", "A snowy city.", ""), "");
         controller.saveSession();
         String titled = controller.getSession().getId();
@@ -207,7 +207,8 @@ class StoryControllerTest {
         StorySession prepared = controller.newSession();
         controller.saveLoreEntry(new LoreEntry(null, "Ashfall", "A city.", List.of(), true));
         notifications.clear();
-        llm.enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."))
+                .enqueue(LLMResponse.ofText("{\"contradictions\": []}"));
 
         controller.startStory(scenario("Ashfall"), "a betrayal");
 
@@ -217,12 +218,14 @@ class StoryControllerTest {
         assertEquals(2, prepared.getPlot().getEvents().size());
         assertEquals("a betrayal", prepared.getPlot().getBasis());
         assertEquals(1, prepared.getLoreBook().size());
+        assertEquals("The lamps of the city flicker as the story opens.", prepared.getOpening().getNarration());
+        assertTrue(prepared.getTurns().isEmpty(), "the opening passage is not a turn");
         assertEquals(1, notifications.size());
     }
 
     @Test
     void startStoryWithoutAnOpenSessionOrAfterAStartedOneCreatesANewSession() {
-        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens.")).enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         controller.startStory(scenario("First"), "");
         StorySession first = controller.getSession();
         controller.startStory(scenario("Second"), "");
@@ -233,7 +236,7 @@ class StoryControllerTest {
 
     @Test
     void anEmptyTitleIsMadeFromThePremise() {
-        llm.enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         controller.startStory(scenario(""), "");
         assertEquals("A courier carries a forbidden letter", controller.getSession().getScenario().getTitle());
     }
@@ -259,6 +262,30 @@ class StoryControllerTest {
         assertNull(open.getScenario());
         assertNull(open.getPlot());
         assertTrue(notifications.isEmpty());
+    }
+
+    @Test
+    void aFailedOpeningStillStartsTheStoryWithoutAnOpeningPassage() {
+        controller.newSession();
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueueFailure(new LLMException("overloaded"));
+        assertFalse(controller.startStory(scenario("T"), ""), "the front end is told the opening is missing");
+        assertTrue(controller.isStarted());
+        assertNull(controller.getSession().getOpening());
+        assertTrue(controller.getSession().getTurns().isEmpty());
+    }
+
+    @Test
+    void theOpeningPassageIsSavedAndLoadedButCannotBeUndone() {
+        controller.newSession();
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("Grey snow falls on the gate."));
+        assertTrue(controller.startStory(scenario("Saved"), ""));
+        assertThrows(IllegalStateException.class, () -> controller.undoTurn(), "nothing to undo after a start");
+        String id = controller.getSession().getId();
+        controller.saveSession();
+        controller.newSession();
+        controller.loadSession(id);
+        assertEquals("Grey snow falls on the gate.", controller.getSession().getOpening().getNarration());
+        assertEquals("Opening", controller.getSession().getOpening().getModeName());
     }
 
     private static CommandHistory historyOf(StoryController c) {

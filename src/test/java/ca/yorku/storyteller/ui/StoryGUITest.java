@@ -283,7 +283,7 @@ class StoryGUITest {
         onEdt(() -> controller.newSession());
         assertEquals("Untitled story", gui.storyHeading.getText(), "a story prepared before its scenario");
         assertTrue(gui.storyTitle.isVisible() && gui.storyTitle.getText().startsWith("Story not started yet"));
-        llm.enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         String longTitle = "The Very Long and Winding Road to the Ember Gate of Ashfall";
         onEdt(() -> {
             gui.scenarioTitle.setText(longTitle);
@@ -343,7 +343,10 @@ class StoryGUITest {
 
     /** Fills the start form and clicks Start story. */
     private void startFromTheForm() throws Exception {
-        llm.enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
+        if (controller.getSession() != null && !controller.getSession().getLoreBook().getPinned().isEmpty()) {
+            llm.enqueue(LLMResponse.ofText("{\"contradictions\": []}")); // the opening is checked against pinned lore
+        }
         onEdt(() -> {
             gui.scenarioPremise.setText("A courier carries a forbidden letter.");
             gui.scenarioSetting.setText("A city under grey snow");
@@ -373,7 +376,7 @@ class StoryGUITest {
         assertEquals("Ashfall", gui.scenarioTitle.getText());
         assertEquals("A snowy city.", gui.scenarioSetting.getText());
 
-        llm.enqueue(LLMResponse.ofText(PLAN));
+        llm.enqueue(LLMResponse.ofText(PLAN)).enqueue(LLMResponse.ofText("The lamps of the city flicker as the story opens."));
         onEdt(() -> {
             gui.scenarioTitle.setText("Ember Road");
             gui.startButton.doClick();
@@ -381,7 +384,7 @@ class StoryGUITest {
         assertTrue(controller.isStarted());
         assertEquals("Ember Road", gui.storyHeading.getText(), "the heading names the story");
         assertFalse(gui.storyTitle.isVisible());
-        assertEquals("At the gate.", gui.transcript.getText());
+        assertEquals("At the gate.\n\nThe lamps of the city flicker as the story opens.", gui.transcript.getText(), "the opening passage follows the situation");
         assertTrue(gui.send.isEnabled());
         assertEquals("", gui.scenarioTitle.getText(), "the form is cleared after a start");
         assertFalse(gui.transcript.getText().contains("stolen"));
@@ -433,7 +436,7 @@ class StoryGUITest {
             gui.send.doClick();
             // Same event-thread task: the turn is saved but its text is not on screen yet.
             assertEquals(1, controller.getSession().getTurns().size());
-            assertEquals("Mira waits at the gate.", gui.transcript.getText());
+            assertEquals("Mira waits at the gate.\n\nThe lamps of the city flicker as the story opens.", gui.transcript.getText());
             assertTrue(gui.pacer.isRevealing());
             gui.pacer.skip();
             assertTrue(gui.transcript.getText().endsWith("> Do: knock\n\nSnow settles on the gate."));
@@ -461,7 +464,8 @@ class StoryGUITest {
         startFromTheForm();
         llm.enqueue(LLMResponse.ofToolCalls("", List.of(new LLMToolCall("u", "update_plot",
                         Map.of("action", "reached", "event_id", "E1")))))
-                .enqueue(LLMResponse.ofText("A thief takes the letter."))
+                .enqueue(LLMResponse.ofText("A thief takes the letter."
+                        + " The lamp gutters, the shutters bang in the wind, and by the time the guards run up the stairs there is nothing left on the desk but a ring of wax where the seal used to be, and a window swinging open on the dark."))
                 .enqueue(LLMResponse.ofText("The thief vanishes into the snow."));
         gui.answers.add(true);
         onEdt(() -> {
@@ -531,7 +535,7 @@ class StoryGUITest {
         onEdt(() -> gui.undo.doClick());
         assertTrue(gui.transcript.getText().endsWith("Second."));
         onEdt(() -> gui.undo.doClick());
-        assertEquals("Mira waits at the gate.", gui.transcript.getText());
+        assertEquals("Mira waits at the gate.\n\nThe lamps of the city flicker as the story opens.", gui.transcript.getText());
         assertFalse(gui.undo.isEnabled());
         assertTrue(gui.errors.isEmpty(), gui.errors.toString());
     }
