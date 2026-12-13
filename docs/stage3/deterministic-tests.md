@@ -12,6 +12,8 @@ Run on 2026-12-01 on branch `claude/project-thread-r4gudo` (Java 21, Maven, JUni
 
 Update after the KUMA reviews (step 7, 2026-12-12, branch `claude/project-thread-twchus`): **327 tests, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS**; 10 new tests for defects D4 to D8 (5 in `StoryAgentTest`, 2 in `StoryControllerTest`, 3 in `EvalSessionTest`) and updated GUI, CLI and controller tests for the opening passage. Per-class counts: [kuma/retest/test-run.txt](kuma/retest/test-run.txt); image: [test-results.png](kuma/retest/screenshots/test-results.png).
 
+Coverage (2026-12-12, commit `4f463bc`, JaCoCo 0.8.13 from the command line): 89% of instructions, 81% of branches, 89.6% of lines (319 of 3,057 missed). Per package and what is not covered: [coverage/README.md](coverage/README.md).
+
 Every test runs offline. Agent and tool tests use `FakeLLMClient` (scripted replies, every request recorded), so no test makes a paid model call. The only network use is `TracingTest.anUnreachableReceiverIsReportedAsNotDelivered`, which sends a span to a closed local port on purpose.
 
 ## Test-to-class mapping

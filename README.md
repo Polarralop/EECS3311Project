@@ -69,10 +69,13 @@ In the GUI, the start screen lists saved stories (pick `sample-ashfall` and Open
 
 `mvn package` also builds `target/storyteller-eval.jar`, which runs the real agent for the course's KUMA evaluation with `java -jar target/storyteller-eval.jar --eval-session` (one story per process, one JSON line in and out per input). The Docker kit, the agent profile and the build, preflight and evaluation commands are in [kuma/README.md](kuma/README.md); results and the test mapping are in [docs/stage3/](docs/stage3/README.md).
 
+To reproduce the Stage 3 work: `mvn test` (327 tests), then the JAR, Docker image, local preflight and official evaluation commands in [kuma/README.md](kuma/README.md). The Stage 3 report is `stage3-report.docx` / `stage3-report.pdf` in this folder.
+
 ## Project documents
 
 - `Stage1_Report.docx` and `figures/`: the Stage 1 design
 - `stage2-report.docx` and `stage2-report.pdf`: the Stage 2 implementation report
+- `stage3-report.docx` and `stage3-report.pdf`: the Stage 3 testing and validation report (KUMA evaluation, case reviews, tests)
 - [AGENTS.md](AGENTS.md): how to work in this repo, including commit rules
 - [docs/feature-map.md](docs/feature-map.md): features F01 to F12 and their status
 - [docs/changes-from-stage1.md](docs/changes-from-stage1.md): changes from the Stage 1 design
